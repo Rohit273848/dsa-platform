@@ -129,12 +129,19 @@ export function GoogleAuthButton({
   };
 
   useEffect(() => {
+    // Preload GIS script on mount so click can call requestCode() synchronously
+    if (GOOGLE_CLIENT_ID && !isGisReady()) {
+      waitForGoogleScript().catch(() => {
+        // Error will be surfaced if the user clicks the button
+      });
+    }
+
     return () => {
       onLoadingChange?.(false);
     };
   }, [onLoadingChange]);
 
-  const handleClick = async () => {
+  const handleClick = () => {
     if (disabled || loading) return;
 
     if (!GOOGLE_CLIENT_ID) {
@@ -145,16 +152,29 @@ export function GoogleAuthButton({
     }
 
     onError("");
+
+    const oauth2 = window.google?.accounts?.oauth2;
+    if (!oauth2?.initCodeClient) {
+      // Avoid calling requestCode() after an async wait, which causes browsers to block the popup
+      setBusy(true);
+      waitForGoogleScript()
+        .then(() => {
+          onError("Google Sign-In is ready. Please click \"Continue with Google\" again.");
+        })
+        .catch(() => {
+          onError(
+            "Could not load Google Sign-In. Please check your connection and try again."
+          );
+        })
+        .finally(() => {
+          setBusy(false);
+        });
+      return;
+    }
+
     setBusy(true);
 
     try {
-      await waitForGoogleScript();
-
-      const oauth2 = window.google?.accounts?.oauth2;
-      if (!oauth2?.initCodeClient) {
-        throw new Error("Google Sign-In is currently unavailable. Please try again.");
-      }
-
       const client = oauth2.initCodeClient({
         client_id: GOOGLE_CLIENT_ID,
         scope: "openid email profile",
@@ -194,11 +214,12 @@ export function GoogleAuthButton({
         },
       });
 
+      // Must run synchronously inside the click handler to preserve browser user activation
       client.requestCode();
     } catch {
       setBusy(false);
       onError(
-        "Could not load Google Sign-In. Please check your connection and try again."
+        "Could not start Google Sign-In. Please try again."
       );
     }
   };
