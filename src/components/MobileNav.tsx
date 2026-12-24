@@ -12,6 +12,7 @@ import {
   Moon,
   Search,
   Sun,
+  User,
   X,
 } from "lucide-react";
 import type { PageId } from "../utils";
@@ -24,6 +25,8 @@ type MobileNavProps = {
   dark: boolean;
   onToggleTheme: () => void;
   savedCount: number;
+  isSignedIn?: boolean;
+  onOpenAuth?: () => void;
 };
 
 const TABS: Array<{ id: PageId; label: string; icon: typeof LayoutGrid }> = [
@@ -43,6 +46,8 @@ export function MobileTopBar({
   onQueryChange,
   dark,
   onToggleTheme,
+  isSignedIn,
+  onOpenAuth,
 }: Omit<MobileNavProps, "savedCount">) {
   const [searchOpen, setSearchOpen] = useState(false);
 
@@ -82,6 +87,16 @@ export function MobileTopBar({
           >
             {dark ? <Sun size={18} /> : <Moon size={18} />}
           </button>
+          {onOpenAuth && (
+            <button
+              type="button"
+              className={`icon-action${isSignedIn ? " is-signed-in" : ""}`}
+              aria-label={isSignedIn ? "Open account" : "Sign in"}
+              onClick={onOpenAuth}
+            >
+              <User size={18} />
+            </button>
+          )}
         </div>
       </div>
 

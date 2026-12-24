@@ -6,6 +6,7 @@ import {
   Moon,
   Search,
   Sun,
+  User,
   X,
 } from "lucide-react";
 import {
@@ -24,6 +25,7 @@ import { MonthlyStreakCard } from "./components/MonthlyStreakCard";
 import { QuestionList } from "./components/QuestionList";
 import { FilterBar } from "./components/FilterBar";
 import { DetailSheet } from "./components/DetailSheet";
+import { AuthModal } from "./components/AuthModal";
 import { TopicCard } from "./components/TopicCard";
 import { CompletionOverview } from "./components/CompletionOverview";
 import { AptitudeSection } from "./components/AptitudeSection";
@@ -42,6 +44,32 @@ import {
   ProgressBar,
   SegmentedControl,
 } from "./components/ui";
+import {
+  getCurrentUser,
+  logoutStudent,
+  type AuthUser,
+} from "./services/authService";
+import {
+  fetchAllProgress,
+  markQuestionAttempted,
+  markQuestionSolved,
+  toFrontendStatus,
+} from "./services/progressService";
+import {
+  fetchActivities,
+  recordActivity,
+  type BackendActivity,
+} from "./services/activityService";
+import {
+  addBookmark as addRemoteBookmark,
+  fetchBookmarks as fetchRemoteBookmarks,
+  removeBookmark as removeRemoteBookmark,
+} from "./services/bookmarkService";
+import {
+  fetchDashboard,
+  type DashboardStats,
+} from "./services/dashboardService";
+import { getApiErrorMessage } from "./services/api";
 import {
   DIFFICULTY_RANK,
   formatCategory,
@@ -81,6 +109,11 @@ export default function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [showAllTopicBars, setShowAllTopicBars] = useState(false);
   const [showAllPatternBars, setShowAllPatternBars] = useState(false);
+  const [authUser, setAuthUser] = useState<AuthUser | null>(null);
+  const [authOpen, setAuthOpen] = useState(false);
+  const [headerAvatarFailed, setHeaderAvatarFailed] = useState(false);
+  const [dashboardStats, setDashboardStats] = useState<DashboardStats | null>(null);
+  const [syncError, setSyncError] = useState<string | null>(null);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
   const searchWrapRef = useRef<HTMLDivElement>(null);
@@ -137,6 +170,93 @@ export default function App() {
     setVisibleLimit(PAGE_STEP);
   }, [page, category, pattern, difficulty, statusFilter, priorityOnly, query, sort]);
 
+  const mapBackendActivity = (items: BackendActivity[]): ActivityEvent[] => {
+    const mapped: ActivityEvent[] = [];
+    for (const item of items) {
+      const qId = Number(item.resourceId);
+      if (!Number.isFinite(qId)) continue;
+      if (item.type !== "question_solved" && item.type !== "question_attempted" && item.type !== "question_failed") {
+        continue;
+      }
+      const dateObj = new Date(item.createdAt);
+      mapped.push({
+        questionId: qId,
+        date: toLocalDateKey(dateObj),
+        timestamp: dateObj.getTime(),
+        type: item.type === "question_solved" ? "done" : "in_progress",
+      });
+    }
+    return mapped;
+  };
+
+  const loadUserCloudData = async () => {
+    try {
+      setSyncError(null);
+      const [remoteProgress, remoteBookmarks, remoteActivities, remoteDashboard] =
+        await Promise.all([
+          fetchAllProgress(),
+          fetchRemoteBookmarks(),
+          fetchActivities({ limit: 100 }),
+          fetchDashboard(ALL_QUESTIONS.length),
+        ]);
+
+      const nextProgress: Record<string, Status> = {};
+      for (const item of remoteProgress) {
+        nextProgress[item.questionId] = toFrontendStatus(item.status);
+      }
+
+      const nextBookmarks: Record<string, boolean> = {};
+      for (const item of remoteBookmarks) {
+        nextBookmarks[item.questionId] = true;
+      }
+
+      setProgress(nextProgress);
+      setBookmarks(nextBookmarks);
+      setActivityLog(mapBackendActivity(remoteActivities));
+      setDashboardStats(remoteDashboard);
+    } catch (err) {
+      setSyncError(getApiErrorMessage(err, "Could not sync data from the server."));
+    }
+  };
+
+  // Check existing session cookie on initial load (falls back to localStorage silently if signed out)
+  useEffect(() => {
+    let active = true;
+    getCurrentUser()
+      .then(async (user) => {
+        if (!active) return;
+        setAuthUser(user);
+        await loadUserCloudData();
+      })
+      .catch(() => {
+        // Not signed in or backend offline: keep local mode working smoothly
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleAuthenticated = async (user: AuthUser) => {
+    setHeaderAvatarFailed(false);
+    setAuthUser(user);
+    await loadUserCloudData();
+  };
+
+  const handleLogout = async () => {
+    await logoutStudent();
+    setHeaderAvatarFailed(false);
+    setAuthUser(null);
+    setDashboardStats(null);
+    setSyncError(null);
+  };
+
+  const refreshDashboardSilently = () => {
+    if (!authUser) return;
+    fetchDashboard(ALL_QUESTIONS.length)
+      .then(setDashboardStats)
+      .catch(() => {});
+  };
+
   const getStatus = (q: { id: number; initialStatus: string | null }): Status =>
     progress[String(q.id)] || getInitialStatus(q as Question);
 
@@ -145,6 +265,26 @@ export default function App() {
     if (!q || getStatus(q) === next) return;
     setProgress((prev) => ({ ...prev, [String(id)]: next }));
     setActivityLog((prev) => [...prev, createActivityEvent(id, next)]);
+
+    if (authUser) {
+      if (next === "Done") {
+        markQuestionSolved({
+          questionId: id,
+          topic: q.category,
+          difficulty: q.difficulty,
+        })
+          .then(refreshDashboardSilently)
+          .catch((err) => setSyncError(getApiErrorMessage(err, "Failed to save progress.")));
+      } else if (next === "In Progress") {
+        markQuestionAttempted({
+          questionId: id,
+          topic: q.category,
+          difficulty: q.difficulty,
+        })
+          .then(refreshDashboardSilently)
+          .catch((err) => setSyncError(getApiErrorMessage(err, "Failed to save attempt.")));
+      }
+    }
   };
 
   const toggleDone = (q: Question) => {
@@ -152,8 +292,18 @@ export default function App() {
     setQStatus(q.id, isDone ? "Not Started" : "Done");
   };
 
-  const toggleBookmark = (id: number) =>
-    setBookmarks((prev) => ({ ...prev, [String(id)]: !prev[String(id)] }));
+  const toggleBookmark = (id: number) => {
+    const key = String(id);
+    const willSave = !bookmarks[key];
+    setBookmarks((prev) => ({ ...prev, [key]: willSave }));
+
+    if (authUser) {
+      const request = willSave ? addRemoteBookmark(id) : removeRemoteBookmark(id);
+      request
+        .then(refreshDashboardSilently)
+        .catch((err) => setSyncError(getApiErrorMessage(err, "Failed to update bookmark.")));
+    }
+  };
 
   const resetFilters = () => {
     setCategory("All topics");
@@ -340,6 +490,8 @@ export default function App() {
           onQueryChange={setQuery}
           dark={dark}
           onToggleTheme={() => setDark((d) => !d)}
+          isSignedIn={Boolean(authUser)}
+          onOpenAuth={() => setAuthOpen(true)}
         />
 
         <div className="main">
@@ -416,6 +568,27 @@ export default function App() {
             >
               {dark ? <Sun size={18} strokeWidth={1.85} /> : <Moon size={18} strokeWidth={1.85} />}
             </button>
+
+            <button
+              type="button"
+              className={`floating-icon-btn${authUser ? " is-signed-in" : ""}`}
+              aria-label={authUser ? `Account (${authUser.name})` : "Sign in"}
+              title={authUser ? `Signed in as ${authUser.name}` : "Sign in to sync"}
+              onClick={() => setAuthOpen(true)}
+            >
+              {authUser?.profilePicture && !headerAvatarFailed ? (
+                <img
+                  src={authUser.profilePicture}
+                  alt=""
+                  className="floating-avatar"
+                  referrerPolicy="no-referrer"
+                  onError={() => setHeaderAvatarFailed(true)}
+                />
+              ) : (
+                <User size={18} strokeWidth={1.85} />
+              )}
+              {authUser && <span className="account-dot" aria-hidden="true" />}
+            </button>
           </div>
 
           {/* Main Content Canvas */}
@@ -440,6 +613,13 @@ export default function App() {
                       topics={topicStats}
                       dark={dark}
                       onSelectTopic={(topicKey) => {
+                        if (authUser) {
+                          recordActivity({
+                            type: "topic_visited",
+                            resourceId: topicKey,
+                            topic: topicKey,
+                          }).catch(() => {});
+                        }
                         setCategory(topicKey);
                         setPattern("All patterns");
                         navigate("All questions");
@@ -998,6 +1178,17 @@ export default function App() {
           onStatusChange={setQStatus}
           onToggleBookmark={toggleBookmark}
           onClose={() => setSelected(null)}
+        />
+
+        {/* Slide-over Account & Sync Sheet */}
+        <AuthModal
+          open={authOpen}
+          user={authUser}
+          dashboard={dashboardStats}
+          syncError={syncError}
+          onClose={() => setAuthOpen(false)}
+          onAuthenticated={handleAuthenticated}
+          onLogout={handleLogout}
         />
       </div>
     </MotionConfig>
