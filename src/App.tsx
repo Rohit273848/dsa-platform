@@ -26,6 +26,8 @@ import { FilterBar } from "./components/FilterBar";
 import { DetailSheet } from "./components/DetailSheet";
 import { TopicCard } from "./components/TopicCard";
 import { CompletionOverview } from "./components/CompletionOverview";
+import { AptitudeSection } from "./components/AptitudeSection";
+import { SqlSection } from "./components/SqlSection";
 import { MotivationCard } from "./motivation/MotivationCard";
 import {
   analyzePerformance,
@@ -855,6 +857,12 @@ export default function App() {
                   </>
                 )}
 
+                {/* ================= APTITUDE ================= */}
+                {page === "Aptitude" && <AptitudeSection />}
+
+                {/* ================= SQL ================= */}
+                {page === "SQL" && <SqlSection />}
+
                 {/* ================= LIBRARY / BOOKMARKS / REVISION ================= */}
                 {isLibraryView && (
                   <>
@@ -962,10 +970,10 @@ export default function App() {
                           statusFilter !== "All statuses" ||
                           priorityOnly ||
                           query.trim()) && (
-                          <button type="button" className="link-action" onClick={resetFilters}>
-                            Reset filters
-                          </button>
-                        )}
+                            <button type="button" className="link-action" onClick={resetFilters}>
+                              Reset filters
+                            </button>
+                          )}
                       </div>
                     )}
                   </>

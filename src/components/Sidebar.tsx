@@ -3,8 +3,10 @@ import {
   Activity,
   Bookmark,
   BookOpen,
+  Brain,
   Code2,
   Command,
+  Database,
   LayoutGrid,
   ListChecks,
 } from "lucide-react";
@@ -27,6 +29,8 @@ const NAV_ITEMS: Array<{ id: PageId; label: string; icon: typeof LayoutGrid }> =
   { id: "All questions", label: "Library", icon: ListChecks },
   { id: "Topics", label: "Topics", icon: BookOpen },
   { id: "Patterns", label: "Patterns", icon: Command },
+  { id: "Aptitude", label: "Aptitude", icon: Brain },
+  { id: "SQL", label: "SQL", icon: Database },
   { id: "Bookmarks", label: "Bookmarks", icon: Bookmark },
   { id: "Revision", label: "Revision", icon: Activity },
 ];

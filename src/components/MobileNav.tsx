@@ -3,8 +3,10 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   Bookmark,
   BookOpen,
+  Brain,
   Code2,
   Command,
+  Database,
   LayoutGrid,
   ListChecks,
   Moon,
@@ -29,6 +31,8 @@ const TABS: Array<{ id: PageId; label: string; icon: typeof LayoutGrid }> = [
   { id: "All questions", label: "Library", icon: ListChecks },
   { id: "Topics", label: "Topics", icon: BookOpen },
   { id: "Patterns", label: "Patterns", icon: Command },
+  { id: "Aptitude", label: "Aptitude", icon: Brain },
+  { id: "SQL", label: "SQL", icon: Database },
   { id: "Bookmarks", label: "Saved", icon: Bookmark },
 ];
 

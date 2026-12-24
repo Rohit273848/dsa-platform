@@ -29,6 +29,8 @@ export type PageId =
   | "All questions"
   | "Topics"
   | "Patterns"
+  | "Aptitude"
+  | "SQL"
   | "Bookmarks"
   | "Revision";
 
