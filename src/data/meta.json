@@ -89,9 +89,9 @@
     "Basic": 12
   },
   "initialStatusCounts": {
-    "Not Started": 434,
-    "Done": 69,
-    "In Progress": 3
+    "Not Started": 506,
+    "Done": 0,
+    "In Progress": 0
   },
   "mustDoCount": 154
 }

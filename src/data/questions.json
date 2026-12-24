@@ -7,7 +7,7 @@
     "difficulty": "Basic",
     "priority": null,
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -18,7 +18,7 @@
     "difficulty": "Easy",
     "priority": null,
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -29,7 +29,7 @@
     "difficulty": "Basic",
     "priority": null,
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -40,7 +40,7 @@
     "difficulty": "Easy",
     "priority": null,
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -51,7 +51,7 @@
     "difficulty": "Basic",
     "priority": null,
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -62,7 +62,7 @@
     "difficulty": "Easy",
     "priority": null,
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -73,7 +73,7 @@
     "difficulty": "Easy",
     "priority": null,
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -84,7 +84,7 @@
     "difficulty": "Easy",
     "priority": null,
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -95,7 +95,7 @@
     "difficulty": "Easy",
     "priority": null,
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -106,7 +106,7 @@
     "difficulty": "Easy",
     "priority": null,
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -249,7 +249,7 @@
     "difficulty": "Easy",
     "priority": null,
     "source": "Sheet 1",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -271,8 +271,8 @@
     "difficulty": "Medium",
     "priority": null,
     "source": "Sheet 1",
-    "initialStatus": "Done",
-    "originalNote": "2026-08-09 00:00:00"
+    "initialStatus": "Not Started",
+    "originalNote": null
   },
   {
     "id": 26,
@@ -282,8 +282,8 @@
     "difficulty": "Easy",
     "priority": "⭐ Must Do",
     "source": "Both",
-    "initialStatus": "Done",
-    "originalNote": "2026-08-09 00:00:00"
+    "initialStatus": "Not Started",
+    "originalNote": null
   },
   {
     "id": 27,
@@ -293,8 +293,8 @@
     "difficulty": "Easy",
     "priority": null,
     "source": "Sheet 1",
-    "initialStatus": "Done",
-    "originalNote": "2026-08-09 00:00:00"
+    "initialStatus": "Not Started",
+    "originalNote": null
   },
   {
     "id": 28,
@@ -304,7 +304,7 @@
     "difficulty": "Medium",
     "priority": "⭐ Must Do",
     "source": "Both",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -315,7 +315,7 @@
     "difficulty": "Medium",
     "priority": null,
     "source": "Sheet 1",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -337,7 +337,7 @@
     "difficulty": "Medium",
     "priority": null,
     "source": "Both",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -348,7 +348,7 @@
     "difficulty": "Medium",
     "priority": null,
     "source": "Sheet 1",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -359,8 +359,8 @@
     "difficulty": "Medium",
     "priority": null,
     "source": "Sheet 1",
-    "initialStatus": "In Progress",
-    "originalNote": "solve but in brut force with the help of gpt so solve in optimal"
+    "initialStatus": "Not Started",
+    "originalNote": null
   },
   {
     "id": 34,
@@ -370,7 +370,7 @@
     "difficulty": "Easy",
     "priority": "⭐ Must Do",
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -381,7 +381,7 @@
     "difficulty": "Easy",
     "priority": null,
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -392,7 +392,7 @@
     "difficulty": "Medium",
     "priority": null,
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -403,7 +403,7 @@
     "difficulty": "Medium",
     "priority": null,
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -414,7 +414,7 @@
     "difficulty": "Medium",
     "priority": "⭐ Must Do",
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -425,7 +425,7 @@
     "difficulty": "Easy",
     "priority": null,
     "source": "Sheet 1",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -436,7 +436,7 @@
     "difficulty": "Easy",
     "priority": null,
     "source": "Sheet 1",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -447,7 +447,7 @@
     "difficulty": "Medium",
     "priority": "⭐ Must Do",
     "source": "Both",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -458,7 +458,7 @@
     "difficulty": "Medium",
     "priority": null,
     "source": "Both",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -469,7 +469,7 @@
     "difficulty": "Hard",
     "priority": "⭐ Must Do",
     "source": "Both",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -502,7 +502,7 @@
     "difficulty": "Easy",
     "priority": null,
     "source": "Sheet 1",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -513,7 +513,7 @@
     "difficulty": "Hard",
     "priority": null,
     "source": "Sheet 1",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -524,7 +524,7 @@
     "difficulty": "Hard",
     "priority": null,
     "source": "Sheet 1",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -535,8 +535,8 @@
     "difficulty": "Hard",
     "priority": null,
     "source": "Sheet 1",
-    "initialStatus": "Done",
-    "originalNote": "it feel hard I spane more then 2hr but Im not able to sove even I get help of gpt / but I solve next day"
+    "initialStatus": "Not Started",
+    "originalNote": null
   },
   {
     "id": 50,
@@ -568,8 +568,8 @@
     "difficulty": "Hard",
     "priority": "⭐ Must Do",
     "source": "Sheet 2",
-    "initialStatus": "Done",
-    "originalNote": "brutforce done but not optimal"
+    "initialStatus": "Not Started",
+    "originalNote": null
   },
   {
     "id": 53,
@@ -579,7 +579,7 @@
     "difficulty": "Medium",
     "priority": null,
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -601,7 +601,7 @@
     "difficulty": "Medium",
     "priority": null,
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -623,7 +623,7 @@
     "difficulty": "Medium",
     "priority": null,
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -645,7 +645,7 @@
     "difficulty": "Easy",
     "priority": "⭐ Must Do",
     "source": "Sheet 1",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -667,7 +667,7 @@
     "difficulty": "Medium",
     "priority": null,
     "source": "Sheet 1",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -678,7 +678,7 @@
     "difficulty": "Medium",
     "priority": null,
     "source": "Sheet 1",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -711,7 +711,7 @@
     "difficulty": "Medium",
     "priority": null,
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -722,7 +722,7 @@
     "difficulty": "Medium",
     "priority": null,
     "source": "Sheet 2",
-    "initialStatus": "In Progress",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -2537,7 +2537,7 @@
     "difficulty": "Medium",
     "priority": null,
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -2548,7 +2548,7 @@
     "difficulty": "Medium",
     "priority": "⭐ Must Do",
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -2559,7 +2559,7 @@
     "difficulty": "Medium",
     "priority": null,
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -2570,7 +2570,7 @@
     "difficulty": "Medium",
     "priority": null,
     "source": "Sheet 2",
-    "initialStatus": "In Progress",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -2581,7 +2581,7 @@
     "difficulty": "Medium",
     "priority": null,
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -2592,7 +2592,7 @@
     "difficulty": "Easy",
     "priority": null,
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -2603,7 +2603,7 @@
     "difficulty": "Medium",
     "priority": "⭐ Must Do",
     "source": "Both",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -2614,7 +2614,7 @@
     "difficulty": "Easy",
     "priority": "⭐ Must Do",
     "source": "Both",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -2625,7 +2625,7 @@
     "difficulty": "Easy",
     "priority": null,
     "source": "Sheet 1",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -2647,8 +2647,8 @@
     "difficulty": "Medium",
     "priority": null,
     "source": "Sheet 2",
-    "initialStatus": "Done",
-    "originalNote": "solve but not optimal and it’s possible using DP only"
+    "initialStatus": "Not Started",
+    "originalNote": null
   },
   {
     "id": 242,
@@ -2659,7 +2659,7 @@
     "priority": null,
     "source": "Sheet 2",
     "initialStatus": "Not Started",
-    "originalNote": "gfg question"
+    "originalNote": null
   },
   {
     "id": 243,
@@ -2669,7 +2669,7 @@
     "difficulty": "Medium",
     "priority": "⭐ Must Do",
     "source": "Both",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -2680,8 +2680,8 @@
     "difficulty": "Medium",
     "priority": null,
     "source": "Sheet 2",
-    "initialStatus": "Done",
-    "originalNote": "it feel eassy"
+    "initialStatus": "Not Started",
+    "originalNote": null
   },
   {
     "id": 245,
@@ -2691,8 +2691,8 @@
     "difficulty": "Medium",
     "priority": null,
     "source": "Sheet 2",
-    "initialStatus": "Done",
-    "originalNote": "solve this in 20 min without using any hints and nothing"
+    "initialStatus": "Not Started",
+    "originalNote": null
   },
   {
     "id": 246,
@@ -2724,7 +2724,7 @@
     "difficulty": "Medium",
     "priority": "⭐ Must Do",
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -2735,7 +2735,7 @@
     "difficulty": "Medium",
     "priority": "⭐ Must Do",
     "source": "Sheet 1",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -2768,7 +2768,7 @@
     "difficulty": "Medium",
     "priority": "⭐ Must Do",
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -3494,7 +3494,7 @@
     "difficulty": "Easy",
     "priority": null,
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -3505,7 +3505,7 @@
     "difficulty": "Easy",
     "priority": "⭐ Must Do",
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -3516,7 +3516,7 @@
     "difficulty": "Medium",
     "priority": "⭐ Must Do",
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -3593,7 +3593,7 @@
     "difficulty": "Medium",
     "priority": "⭐ Must Do",
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -3604,7 +3604,7 @@
     "difficulty": "Easy",
     "priority": null,
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -3626,7 +3626,7 @@
     "difficulty": "Easy",
     "priority": "⭐ Must Do",
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -3637,7 +3637,7 @@
     "difficulty": "Medium",
     "priority": "⭐ Must Do",
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -3648,7 +3648,7 @@
     "difficulty": "Easy",
     "priority": null,
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -3659,7 +3659,7 @@
     "difficulty": "Easy",
     "priority": null,
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -3692,7 +3692,7 @@
     "difficulty": "Medium",
     "priority": null,
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -3703,7 +3703,7 @@
     "difficulty": "Easy",
     "priority": "⭐ Must Do",
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -3725,7 +3725,7 @@
     "difficulty": "Easy",
     "priority": "⭐ Must Do",
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -3747,7 +3747,7 @@
     "difficulty": "Easy",
     "priority": null,
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {
@@ -3824,7 +3824,7 @@
     "difficulty": "Easy",
     "priority": null,
     "source": "Sheet 2",
-    "initialStatus": "Done",
+    "initialStatus": "Not Started",
     "originalNote": null
   },
   {

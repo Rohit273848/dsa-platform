@@ -11,6 +11,7 @@
   "dependencies": {
     "@monaco-editor/react": "^4.7.0",
     "@vitejs/plugin-react": "latest",
+    "axios": "^1.23.0",
     "express": "^5.3.0",
     "framer-motion": "^11.15.0",
     "lucide-react": "^0.468.0",

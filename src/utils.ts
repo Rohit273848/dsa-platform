@@ -40,14 +40,7 @@ export function formatCategory(name: string): string {
   return name.replace(/^\d+\.\s*/, "");
 }
 
-export function getInitialStatus(q: Question): Status {
-  if (
-    q.initialStatus === "Done" ||
-    q.initialStatus === "In Progress" ||
-    q.initialStatus === "Not Started"
-  ) {
-    return q.initialStatus;
-  }
+export function getInitialStatus(_q?: Question): Status {
   return "Not Started";
 }
 

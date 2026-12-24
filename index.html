@@ -1,9 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#ecece8" />
+    <meta name="theme-color" content="#0b0b0d" />
+    <script>
+      if (localStorage.getItem("dsa-theme") === "light") {
+        document.documentElement.classList.remove("dark");
+        document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#ecece8");
+      }
+    </script>
     <meta name="description" content="A focused DSA practice library with topic-wise and pattern-wise progress tracking." />
     <title>Last Sheet — Practice with clarity</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />

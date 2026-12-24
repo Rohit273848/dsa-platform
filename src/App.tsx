@@ -26,6 +26,7 @@ import { QuestionList } from "./components/QuestionList";
 import { FilterBar } from "./components/FilterBar";
 import { DetailSheet } from "./components/DetailSheet";
 import { AuthModal } from "./components/AuthModal";
+import { ServerStatusPill } from "./components/ServerStatusPill";
 import { TopicCard } from "./components/TopicCard";
 import { CompletionOverview } from "./components/CompletionOverview";
 import { AptitudeSection } from "./components/AptitudeSection";
@@ -71,6 +72,12 @@ import {
 } from "./services/dashboardService";
 import { getApiErrorMessage } from "./services/api";
 import {
+  getBackendStatus,
+  subscribeBackendStatus,
+  wakeUpBackend,
+  type BackendStatus,
+} from "./services/healthService";
+import {
   DIFFICULTY_RANK,
   formatCategory,
   formatRelativeTime,
@@ -97,7 +104,7 @@ export default function App() {
   const [sort, setSort] = useState("number");
   const [visibleLimit, setVisibleLimit] = useState(PAGE_STEP);
 
-  const [dark, setDark] = useState(() => localStorage.getItem("dsa-theme") === "dark");
+  const [dark, setDark] = useState(() => localStorage.getItem("dsa-theme") !== "light");
   const [progress, setProgress] = useState<Record<string, Status>>(() =>
     readStore("dsa-progress", {})
   );
@@ -114,6 +121,9 @@ export default function App() {
   const [headerAvatarFailed, setHeaderAvatarFailed] = useState(false);
   const [dashboardStats, setDashboardStats] = useState<DashboardStats | null>(null);
   const [syncError, setSyncError] = useState<string | null>(null);
+  const [backendStatus, setBackendStatus] = useState<BackendStatus>(() =>
+    getBackendStatus()
+  );
 
   const searchInputRef = useRef<HTMLInputElement>(null);
   const searchWrapRef = useRef<HTMLDivElement>(null);
@@ -219,22 +229,40 @@ export default function App() {
     }
   };
 
-  // Check existing session cookie on initial load (falls back to localStorage silently if signed out)
+  const restoreSession = async (isActive = () => true) => {
+    try {
+      const user = await getCurrentUser();
+      if (!isActive()) return;
+      setAuthUser(user);
+      await loadUserCloudData();
+    } catch {
+      // Not signed in: keep local mode working smoothly
+    }
+  };
+
+  // Wake backend on initial load (Render cold start) and restore session once ready
   useEffect(() => {
     let active = true;
-    getCurrentUser()
-      .then(async (user) => {
-        if (!active) return;
-        setAuthUser(user);
-        await loadUserCloudData();
-      })
-      .catch(() => {
-        // Not signed in or backend offline: keep local mode working smoothly
-      });
+    const unsubscribe = subscribeBackendStatus(setBackendStatus);
+
+    wakeUpBackend().then((isReady) => {
+      if (!active || !isReady) return;
+      void restoreSession(() => active);
+    });
+
     return () => {
       active = false;
+      unsubscribe();
     };
   }, []);
+
+  const handleRetryConnection = () => {
+    void wakeUpBackend().then((isReady) => {
+      if (isReady && !authUser) {
+        void restoreSession();
+      }
+    });
+  };
 
   const handleAuthenticated = async (user: AuthUser) => {
     setHeaderAvatarFailed(false);
@@ -254,7 +282,7 @@ export default function App() {
     if (!authUser) return;
     fetchDashboard(ALL_QUESTIONS.length)
       .then(setDashboardStats)
-      .catch(() => {});
+      .catch(() => { });
   };
 
   const getStatus = (q: { id: number; initialStatus: string | null }): Status =>
@@ -618,7 +646,7 @@ export default function App() {
                             type: "topic_visited",
                             resourceId: topicKey,
                             topic: topicKey,
-                          }).catch(() => {});
+                          }).catch(() => { });
                         }
                         setCategory(topicKey);
                         setPattern("All patterns");
@@ -1189,6 +1217,12 @@ export default function App() {
           onClose={() => setAuthOpen(false)}
           onAuthenticated={handleAuthenticated}
           onLogout={handleLogout}
+        />
+
+        {/* Minimal Floating Backend Connection Pill */}
+        <ServerStatusPill
+          status={backendStatus}
+          onRetry={handleRetryConnection}
         />
       </div>
     </MotionConfig>
