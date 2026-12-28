@@ -60,6 +60,13 @@ export function AuthModal({
     if (field === "email" && suggestSwitchToLogin) setSuggestSwitchToLogin(false);
   };
 
+  const handleClose = () => {
+    clearErrors();
+    setPassword("");
+    setShowPassword(false);
+    onClose();
+  };
+
   const validateFields = (): FieldErrors => {
     const errors: FieldErrors = {};
     const trimmedName = name.trim();
@@ -70,6 +77,8 @@ export function AuthModal({
         errors.name = "Please enter your name.";
       } else if (trimmedName.length < 2) {
         errors.name = "Name must be at least 2 characters.";
+      } else if (trimmedName.length > 80) {
+        errors.name = "Name cannot exceed 80 characters.";
       }
     }
 
@@ -119,9 +128,13 @@ export function AuthModal({
             });
 
       setPassword("");
+      setShowPassword(false);
       clearErrors();
-      await onAuthenticated(authenticatedUser);
-      onClose();
+      try {
+        await onAuthenticated(authenticatedUser);
+      } finally {
+        onClose();
+      }
     } catch (err) {
       const fallback =
         mode === "register"
@@ -149,7 +162,7 @@ export function AuthModal({
     setSubmitting(true);
     try {
       await onLogout();
-      onClose();
+      handleClose();
     } catch (err) {
       setFormError(
         parseApiError(err, "Couldn't sign you out right now. Please try again.").message
@@ -168,7 +181,7 @@ export function AuthModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.18 }}
-          onClick={onClose}
+          onClick={handleClose}
         >
           <motion.aside
             role="dialog"
@@ -188,7 +201,7 @@ export function AuthModal({
                 type="button"
                 className="icon-action"
                 aria-label="Close account panel"
-                onClick={onClose}
+                onClick={handleClose}
               >
                 <X size={19} />
               </button>

@@ -275,6 +275,12 @@ export default function App() {
     setAuthUser(null);
     setDashboardStats(null);
     setSyncError(null);
+    setProgress({});
+    setBookmarks({});
+    setActivityLog([]);
+    localStorage.removeItem("dsa-progress");
+    localStorage.removeItem("dsa-bookmarks");
+    saveActivityLog([]);
   };
 
   const refreshDashboardSilently = () => {
