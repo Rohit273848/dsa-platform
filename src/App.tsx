@@ -31,6 +31,8 @@ import { TopicCard } from "./components/TopicCard";
 import { CompletionOverview } from "./components/CompletionOverview";
 import { AptitudeSection } from "./components/AptitudeSection";
 import { SqlSection } from "./components/SqlSection";
+import { TcsNqtSection } from "./components/TcsNqtSection";
+import { InterviewSection } from "./components/InterviewSection";
 import { MotivationCard } from "./motivation/MotivationCard";
 import {
   analyzePerformance,
@@ -118,7 +120,6 @@ export default function App() {
   const [showAllPatternBars, setShowAllPatternBars] = useState(false);
   const [authUser, setAuthUser] = useState<AuthUser | null>(null);
   const [authOpen, setAuthOpen] = useState(false);
-  const [headerAvatarFailed, setHeaderAvatarFailed] = useState(false);
   const [dashboardStats, setDashboardStats] = useState<DashboardStats | null>(null);
   const [syncError, setSyncError] = useState<string | null>(null);
   const [backendStatus, setBackendStatus] = useState<BackendStatus>(() =>
@@ -265,14 +266,12 @@ export default function App() {
   };
 
   const handleAuthenticated = async (user: AuthUser) => {
-    setHeaderAvatarFailed(false);
     setAuthUser(user);
     await loadUserCloudData();
   };
 
   const handleLogout = async () => {
     await logoutStudent();
-    setHeaderAvatarFailed(false);
     setAuthUser(null);
     setDashboardStats(null);
     setSyncError(null);
@@ -604,17 +603,7 @@ export default function App() {
               title={authUser ? `Signed in as ${authUser.name}` : "Sign in to sync"}
               onClick={() => setAuthOpen(true)}
             >
-              {authUser?.profilePicture && !headerAvatarFailed ? (
-                <img
-                  src={authUser.profilePicture}
-                  alt=""
-                  className="floating-avatar"
-                  referrerPolicy="no-referrer"
-                  onError={() => setHeaderAvatarFailed(true)}
-                />
-              ) : (
-                <User size={18} strokeWidth={1.85} />
-              )}
+              <User size={18} strokeWidth={1.85} />
               {authUser && <span className="account-dot" aria-hidden="true" />}
             </button>
           </div>
@@ -1070,6 +1059,12 @@ export default function App() {
 
                 {/* ================= SQL ================= */}
                 {page === "SQL" && <SqlSection />}
+
+                {/* ================= TCS NQT ================= */}
+                {page === "TCS NQT" && <TcsNqtSection />}
+
+                {/* ================= INTERVIEWS ================= */}
+                {page === "Interviews" && <InterviewSection dark={dark} />}
 
                 {/* ================= LIBRARY / BOOKMARKS / REVISION ================= */}
                 {isLibraryView && (

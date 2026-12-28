@@ -1,5 +1,6 @@
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { AlertCircle } from "lucide-react";
+import { AlertCircle, X } from "lucide-react";
 import type { BackendStatus } from "../services/healthService";
 
 type ServerStatusPillProps = {
@@ -8,7 +9,13 @@ type ServerStatusPillProps = {
 };
 
 export function ServerStatusPill({ status, onRetry }: ServerStatusPillProps) {
-  const visible = status !== "connected";
+  const [dismissed, setDismissed] = useState(false);
+
+  useEffect(() => {
+    setDismissed(false);
+  }, [status]);
+
+  const visible = status !== "connected" && !dismissed;
   const isFailed = status === "failed";
   const label =
     status === "connecting"
@@ -36,13 +43,24 @@ export function ServerStatusPill({ status, onRetry }: ServerStatusPillProps) {
           )}
           <span className="server-status-text">{label}</span>
           {isFailed && (
-            <button
-              type="button"
-              className="server-status-retry"
-              onClick={onRetry}
-            >
-              Retry
-            </button>
+            <>
+              <button
+                type="button"
+                className="server-status-retry"
+                onClick={onRetry}
+              >
+                Retry
+              </button>
+              <button
+                type="button"
+                className="server-status-close"
+                onClick={() => setDismissed(true)}
+                aria-label="Dismiss"
+                title="Dismiss"
+              >
+                <X size={13} aria-hidden="true" />
+              </button>
+            </>
           )}
         </motion.div>
       )}

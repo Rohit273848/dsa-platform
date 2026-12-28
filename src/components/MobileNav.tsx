@@ -7,8 +7,10 @@ import {
   Code2,
   Command,
   Database,
+  FileCode2,
   LayoutGrid,
   ListChecks,
+  MessageSquareCode,
   Moon,
   Search,
   Sun,
@@ -36,6 +38,8 @@ const TABS: Array<{ id: PageId; label: string; icon: typeof LayoutGrid }> = [
   { id: "Patterns", label: "Patterns", icon: Command },
   { id: "Aptitude", label: "Aptitude", icon: Brain },
   { id: "SQL", label: "SQL", icon: Database },
+  { id: "TCS NQT", label: "NQT", icon: FileCode2 },
+  { id: "Interviews", label: "Interview", icon: MessageSquareCode },
   { id: "Bookmarks", label: "Saved", icon: Bookmark },
 ];
 

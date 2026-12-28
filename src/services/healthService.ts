@@ -12,6 +12,7 @@ type StatusListener = (status: BackendStatus) => void;
 
 const BACKOFF_DELAYS_MS = [2000, 4000, 8000, 10000];
 const MAX_WAIT_MS = 90_000;
+const MAX_ATTEMPTS = 5; // 1 initial request + 4 retries
 
 let currentStatus: BackendStatus = "connecting";
 let inFlightWakeUp: Promise<boolean> | null = null;
@@ -41,7 +42,7 @@ export function subscribeBackendStatus(listener: StatusListener): () => void {
 
 /**
  * Automatically wakes the backend and retries with exponential backoff
- * (2s, 4s, 8s, then 10s max) for up to 90 seconds.
+ * (2s, 4s, 8s, 10s), capped at 5 attempts or 90 seconds (whichever comes first).
  * Deduplicates simultaneous calls so React StrictMode or repeated triggers
  * never send parallel health-check requests.
  */
@@ -56,7 +57,9 @@ export function wakeUpBackend(): Promise<boolean> {
 
     setStatus("connecting");
 
-    while (true) {
+    while (attempt < MAX_ATTEMPTS) {
+      attempt += 1;
+
       try {
         const { status: httpStatus, data } = await api.get<HealthResponse>("/health");
         if (httpStatus === 200 && data?.success === true && data?.status === "ready") {
@@ -68,7 +71,7 @@ export function wakeUpBackend(): Promise<boolean> {
       }
 
       const elapsed = Date.now() - startedAt;
-      if (elapsed >= MAX_WAIT_MS) {
+      if (attempt >= MAX_ATTEMPTS || elapsed >= MAX_WAIT_MS) {
         setStatus("failed");
         return false;
       }
@@ -76,12 +79,14 @@ export function wakeUpBackend(): Promise<boolean> {
       setStatus("waking");
 
       const baseDelay =
-        BACKOFF_DELAYS_MS[Math.min(attempt, BACKOFF_DELAYS_MS.length - 1)];
+        BACKOFF_DELAYS_MS[Math.min(attempt - 1, BACKOFF_DELAYS_MS.length - 1)];
       const waitMs = Math.min(baseDelay, MAX_WAIT_MS - elapsed);
-      attempt += 1;
 
       await sleep(waitMs);
     }
+
+    setStatus("failed");
+    return false;
   })().finally(() => {
     inFlightWakeUp = null;
   });

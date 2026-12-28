@@ -31,6 +31,8 @@ export type PageId =
   | "Patterns"
   | "Aptitude"
   | "SQL"
+  | "TCS NQT"
+  | "Interviews"
   | "Bookmarks"
   | "Revision";
 

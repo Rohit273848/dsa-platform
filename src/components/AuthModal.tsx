@@ -1,4 +1,4 @@
-import { useCallback, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { AlertCircle, Eye, EyeOff, LogOut, X } from "lucide-react";
 import { parseApiError } from "../services/api";
@@ -8,7 +8,6 @@ import {
   type AuthUser,
 } from "../services/authService";
 import type { DashboardStats } from "../services/dashboardService";
-import { GoogleAuthButton } from "./GoogleAuthButton";
 import { SegmentedControl } from "./ui";
 
 type AuthMode = "login" | "register";
@@ -45,38 +44,15 @@ export function AuthModal({
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [googleLoading, setGoogleLoading] = useState(false);
-  const [avatarFailed, setAvatarFailed] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [suggestSwitchToLogin, setSuggestSwitchToLogin] = useState(false);
-
-  const isBusy = submitting || googleLoading;
 
   const clearErrors = () => {
     setFormError(null);
     setFieldErrors({});
     setSuggestSwitchToLogin(false);
   };
-
-  const handleGoogleError = useCallback((message: string) => {
-    setFieldErrors({});
-    setSuggestSwitchToLogin(false);
-    setFormError(message || null);
-  }, []);
-
-  const handleGoogleAuthenticated = useCallback(
-    async (authenticatedUser: AuthUser) => {
-      setPassword("");
-      setAvatarFailed(false);
-      setFormError(null);
-      setFieldErrors({});
-      setSuggestSwitchToLogin(false);
-      await onAuthenticated(authenticatedUser);
-      onClose();
-    },
-    [onAuthenticated, onClose]
-  );
 
   const clearFieldError = (field: keyof FieldErrors) => {
     setFieldErrors((prev) => (prev[field] ? { ...prev, [field]: undefined } : prev));
@@ -143,7 +119,6 @@ export function AuthModal({
             });
 
       setPassword("");
-      setAvatarFailed(false);
       clearErrors();
       await onAuthenticated(authenticatedUser);
       onClose();
@@ -174,7 +149,6 @@ export function AuthModal({
     setSubmitting(true);
     try {
       await onLogout();
-      setAvatarFailed(false);
       onClose();
     } catch (err) {
       setFormError(
@@ -223,29 +197,12 @@ export function AuthModal({
             {user ? (
               <div className="auth-panel-body">
                 <div className="auth-profile-header">
-                  {user.profilePicture && !avatarFailed ? (
-                    <img
-                      src={user.profilePicture}
-                      alt={user.name}
-                      className="auth-avatar"
-                      referrerPolicy="no-referrer"
-                      onError={() => setAvatarFailed(true)}
-                    />
-                  ) : (
-                    <div className="auth-avatar auth-avatar-fallback" aria-hidden="true">
-                      {user.name.trim().charAt(0).toUpperCase() || "S"}
-                    </div>
-                  )}
+                  <div className="auth-avatar auth-avatar-fallback" aria-hidden="true">
+                    {user.name.trim().charAt(0).toUpperCase() || "S"}
+                  </div>
                   <div className="auth-profile-meta">
                     <h2 className="sheet-title">{user.name}</h2>
                     <p className="auth-muted">{user.email}</p>
-                    {user.authProvider && user.authProvider !== "local" && (
-                      <span className="auth-provider-badge">
-                        {user.authProvider === "both"
-                          ? "Email & Google linked"
-                          : "Google account"}
-                      </span>
-                    )}
                   </div>
                 </div>
 
@@ -317,17 +274,6 @@ export function AuthModal({
                     { id: "register", label: "Register" },
                   ]}
                 />
-
-                <GoogleAuthButton
-                  disabled={submitting}
-                  onLoadingChange={setGoogleLoading}
-                  onAuthenticated={handleGoogleAuthenticated}
-                  onError={handleGoogleError}
-                />
-
-                <div className="auth-divider" aria-hidden="true">
-                  <span>or</span>
-                </div>
 
                 <form className="auth-form" onSubmit={handleSubmit} noValidate>
                   {mode === "register" && (
@@ -439,7 +385,7 @@ export function AuthModal({
                   <button
                     type="submit"
                     className="auth-submit-btn"
-                    disabled={isBusy}
+                    disabled={submitting}
                   >
                     {submitting
                       ? mode === "register"

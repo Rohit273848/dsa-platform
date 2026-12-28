@@ -7,8 +7,10 @@ import {
   Code2,
   Command,
   Database,
+  FileCode2,
   LayoutGrid,
   ListChecks,
+  MessageSquareCode,
 } from "lucide-react";
 import { MotivationCard } from "../motivation/MotivationCard";
 import type { ActivityEvent, QuestionSummary } from "../motivation/motivationEngine";
@@ -31,6 +33,8 @@ const NAV_ITEMS: Array<{ id: PageId; label: string; icon: typeof LayoutGrid }> =
   { id: "Patterns", label: "Patterns", icon: Command },
   { id: "Aptitude", label: "Aptitude", icon: Brain },
   { id: "SQL", label: "SQL", icon: Database },
+  { id: "TCS NQT", label: "TCS NQT", icon: FileCode2 },
+  { id: "Interviews", label: "Interviews", icon: MessageSquareCode },
   { id: "Bookmarks", label: "Bookmarks", icon: Bookmark },
   { id: "Revision", label: "Revision", icon: Activity },
 ];
