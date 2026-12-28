@@ -72,7 +72,11 @@ import {
   fetchDashboard,
   type DashboardStats,
 } from "./services/dashboardService";
-import { getApiErrorMessage, parseApiError } from "./services/api";
+import {
+  getApiErrorMessage,
+  getStoredAuthToken,
+  parseApiError,
+} from "./services/api";
 import {
   getBackendStatus,
   subscribeBackendStatus,
@@ -248,13 +252,18 @@ export default function App() {
     }
   };
 
-  // Wake backend on initial load (Render cold start) and restore session once ready
+  // Wake backend on initial load (Render cold start) and restore session in parallel when a token exists
   useEffect(() => {
     let active = true;
     const unsubscribe = subscribeBackendStatus(setBackendStatus);
+    const hasStoredToken = Boolean(getStoredAuthToken());
+
+    if (hasStoredToken) {
+      void restoreSession(() => active);
+    }
 
     wakeUpBackend().then((isReady) => {
-      if (!active || !isReady) return;
+      if (!active || !isReady || hasStoredToken) return;
       void restoreSession(() => active);
     });
 
@@ -272,9 +281,9 @@ export default function App() {
     });
   };
 
-  const handleAuthenticated = async (user: AuthUser) => {
+  const handleAuthenticated = (user: AuthUser) => {
     setAuthUser(user);
-    await loadUserCloudData();
+    void loadUserCloudData();
   };
 
   const handleLogout = async () => {

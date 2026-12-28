@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { AlertCircle, Eye, EyeOff, LogOut, X } from "lucide-react";
 import { parseApiError } from "../services/api";
@@ -25,7 +25,7 @@ type AuthModalProps = {
   dashboard: DashboardStats | null;
   syncError: string | null;
   onClose: () => void;
-  onAuthenticated: (user: AuthUser) => Promise<void>;
+  onAuthenticated: (user: AuthUser) => void | Promise<void>;
   onLogout: () => Promise<void>;
 };
 
@@ -66,6 +66,15 @@ export function AuthModal({
     setShowPassword(false);
     onClose();
   };
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") handleClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   const validateFields = (): FieldErrors => {
     const errors: FieldErrors = {};
@@ -130,11 +139,8 @@ export function AuthModal({
       setPassword("");
       setShowPassword(false);
       clearErrors();
-      try {
-        await onAuthenticated(authenticatedUser);
-      } finally {
-        onClose();
-      }
+      onClose();
+      void onAuthenticated(authenticatedUser);
     } catch (err) {
       const fallback =
         mode === "register"
@@ -179,8 +185,8 @@ export function AuthModal({
           className="sheet-backdrop"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.18 }}
+          exit={{ opacity: 0, pointerEvents: "none" }}
+          transition={{ duration: 0.14 }}
           onClick={handleClose}
         >
           <motion.aside
@@ -190,7 +196,7 @@ export function AuthModal({
             className="sheet-panel"
             initial={{ x: 40, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
-            exit={{ x: 40, opacity: 0 }}
+            exit={{ x: 40, opacity: 0, transition: { duration: 0.14, ease: "easeIn" } }}
             transition={{ type: "spring", stiffness: 450, damping: 42 }}
             onClick={(e) => e.stopPropagation()}
           >

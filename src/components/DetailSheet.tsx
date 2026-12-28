@@ -59,8 +59,8 @@ export function DetailSheet({
           className="sheet-backdrop"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.18 }}
+          exit={{ opacity: 0, pointerEvents: "none" }}
+          transition={{ duration: 0.14 }}
           onClick={onClose}
         >
           <motion.aside
@@ -70,7 +70,7 @@ export function DetailSheet({
             className="sheet-panel"
             initial={panelInitial}
             animate={panelAnimate}
-            exit={panelExit}
+            exit={{ ...panelExit, transition: { duration: 0.14, ease: "easeIn" } }}
             transition={{ type: "spring", stiffness: 450, damping: 42 }}
             onClick={(e) => e.stopPropagation()}
           >

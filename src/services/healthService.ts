@@ -61,7 +61,9 @@ export function wakeUpBackend(): Promise<boolean> {
       attempt += 1;
 
       try {
-        const { status: httpStatus, data } = await api.get<HealthResponse>("/health");
+        const { status: httpStatus, data } = await api.get<HealthResponse>("/health", {
+          timeout: 8000,
+        });
         if (httpStatus === 200 && data?.success === true && data?.status === "ready") {
           setStatus("connected");
           return true;
