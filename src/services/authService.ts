@@ -1,4 +1,4 @@
-import { api } from "./api";
+import { api, clearStoredAuthToken, setStoredAuthToken } from "./api";
 
 export type AuthUser = {
   id: string;
@@ -11,6 +11,7 @@ export type AuthUser = {
 type AuthResponse = {
   success: boolean;
   message?: string;
+  token?: string;
   user: AuthUser;
 };
 
@@ -20,6 +21,9 @@ export async function registerStudent(payload: {
   password: string;
 }): Promise<AuthUser> {
   const { data } = await api.post<AuthResponse>("/auth/register", payload);
+  if (data.token) {
+    setStoredAuthToken(data.token);
+  }
   return data.user;
 }
 
@@ -28,11 +32,18 @@ export async function loginStudent(payload: {
   password: string;
 }): Promise<AuthUser> {
   const { data } = await api.post<AuthResponse>("/auth/login", payload);
+  if (data.token) {
+    setStoredAuthToken(data.token);
+  }
   return data.user;
 }
 
 export async function logoutStudent(): Promise<void> {
-  await api.post("/auth/logout");
+  try {
+    await api.post("/auth/logout");
+  } finally {
+    clearStoredAuthToken();
+  }
 }
 
 export async function getCurrentUser(): Promise<AuthUser> {

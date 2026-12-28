@@ -3,6 +3,32 @@ import axios from "axios";
 const API_BASE_URL =
   import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
+const AUTH_TOKEN_STORAGE_KEY = "dsa-auth-token";
+
+export function getStoredAuthToken(): string | null {
+  try {
+    return localStorage.getItem(AUTH_TOKEN_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function setStoredAuthToken(token: string): void {
+  try {
+    localStorage.setItem(AUTH_TOKEN_STORAGE_KEY, token);
+  } catch {
+    // Ignore storage errors (e.g., private browsing quota)
+  }
+}
+
+export function clearStoredAuthToken(): void {
+  try {
+    localStorage.removeItem(AUTH_TOKEN_STORAGE_KEY);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
 export const api = axios.create({
   baseURL: API_BASE_URL,
   withCredentials: true, // Send HttpOnly authentication cookie automatically
@@ -11,6 +37,32 @@ export const api = axios.create({
   },
   timeout: 30000,
 });
+
+// Fallback Authorization header for cross-site deployments where browsers block
+// third-party HttpOnly cookies (e.g., Vercel frontend <-> Render backend).
+api.interceptors.request.use((config) => {
+  const token = getStoredAuthToken();
+  if (token) {
+    config.headers = config.headers ?? {};
+    if (!config.headers.Authorization) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+  }
+  return config;
+});
+
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (axios.isAxiosError(error) && error.response?.status === 401) {
+      const url = error.config?.url || "";
+      if (!url.includes("/auth/login") && !url.includes("/auth/register")) {
+        clearStoredAuthToken();
+      }
+    }
+    return Promise.reject(error);
+  }
+);
 
 export type ApiErrorInfo = {
   message: string;

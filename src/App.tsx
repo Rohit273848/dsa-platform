@@ -72,7 +72,7 @@ import {
   fetchDashboard,
   type DashboardStats,
 } from "./services/dashboardService";
-import { getApiErrorMessage } from "./services/api";
+import { getApiErrorMessage, parseApiError } from "./services/api";
 import {
   getBackendStatus,
   subscribeBackendStatus,
@@ -226,7 +226,14 @@ export default function App() {
       setActivityLog(mapBackendActivity(remoteActivities));
       setDashboardStats(remoteDashboard);
     } catch (err) {
-      setSyncError(getApiErrorMessage(err, "Could not sync data from the server."));
+      const info = parseApiError(err, "Could not sync data from the server.");
+      if (info.status === 401) {
+        setAuthUser(null);
+        setDashboardStats(null);
+        setSyncError("Your session could not be verified. Please sign in again.");
+      } else {
+        setSyncError(info.message);
+      }
     }
   };
 
