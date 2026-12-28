@@ -1,15 +1,18 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  Activity,
   Bookmark,
   BookOpen,
   Brain,
+  ChevronRight,
   Code2,
   Command,
   Database,
   FileCode2,
   LayoutGrid,
   ListChecks,
+  Menu,
   MessageSquareCode,
   Moon,
   Search,
@@ -27,21 +30,33 @@ type MobileNavProps = {
   dark: boolean;
   onToggleTheme: () => void;
   savedCount: number;
+  revisionCount: number;
   isSignedIn?: boolean;
   onOpenAuth?: () => void;
 };
 
-const TABS: Array<{ id: PageId; label: string; icon: typeof LayoutGrid }> = [
+const PRIMARY_TABS: Array<{ id: PageId; label: string; icon: typeof LayoutGrid }> = [
   { id: "Overview", label: "Overview", icon: LayoutGrid },
   { id: "All questions", label: "Library", icon: ListChecks },
   { id: "Topics", label: "Topics", icon: BookOpen },
-  { id: "Patterns", label: "Patterns", icon: Command },
-  { id: "Aptitude", label: "Aptitude", icon: Brain },
-  { id: "SQL", label: "SQL", icon: Database },
-  { id: "TCS NQT", label: "NQT", icon: FileCode2 },
   { id: "Interviews", label: "Interview", icon: MessageSquareCode },
-  { id: "Bookmarks", label: "Saved", icon: Bookmark },
 ];
+
+const MORE_ITEMS: Array<{
+  id: PageId;
+  label: string;
+  desc: string;
+  icon: typeof LayoutGrid;
+}> = [
+  { id: "Patterns", label: "Patterns", desc: "Problem-solving techniques", icon: Command },
+  { id: "Aptitude", label: "Aptitude", desc: "Quant, verbal & reasoning", icon: Brain },
+  { id: "SQL", label: "SQL", desc: "Structured query curriculum", icon: Database },
+  { id: "TCS NQT", label: "TCS NQT", desc: "Placement coding sheet", icon: FileCode2 },
+  { id: "Bookmarks", label: "Bookmarks", desc: "Your saved questions", icon: Bookmark },
+  { id: "Revision", label: "Revision", desc: "Questions in progress", icon: Activity },
+];
+
+const MORE_PAGE_IDS = new Set<PageId>(MORE_ITEMS.map((item) => item.id));
 
 export function MobileTopBar({
   page,
@@ -52,7 +67,7 @@ export function MobileTopBar({
   onToggleTheme,
   isSignedIn,
   onOpenAuth,
-}: Omit<MobileNavProps, "savedCount">) {
+}: Omit<MobileNavProps, "savedCount" | "revisionCount">) {
   const [searchOpen, setSearchOpen] = useState(false);
 
   const isLibraryView =
@@ -99,6 +114,7 @@ export function MobileTopBar({
               onClick={onOpenAuth}
             >
               <User size={18} />
+              {isSignedIn && <span className="account-dot mobile-account-dot" aria-hidden="true" />}
             </button>
           )}
         </div>
@@ -150,30 +166,147 @@ export function MobileTabBar({
   page,
   onNavigate,
   savedCount,
-}: Pick<MobileNavProps, "page" | "onNavigate" | "savedCount">) {
-  return (
-    <nav className="mobile-tabbar" aria-label="Bottom navigation">
-      {TABS.map((tab) => {
-        const Icon = tab.icon;
-        const active =
-          page === tab.id || (tab.id === "All questions" && page === "Revision");
+  revisionCount,
+}: Pick<MobileNavProps, "page" | "onNavigate" | "savedCount" | "revisionCount">) {
+  const [moreOpen, setMoreOpen] = useState(false);
 
-        return (
-          <button
-            key={tab.id}
-            type="button"
-            className={`mobile-tab${active ? " active" : ""}`}
-            onClick={() => onNavigate(tab.id)}
-            aria-current={active ? "page" : undefined}
+  const isMoreActive = MORE_PAGE_IDS.has(page);
+  const moreBadgeTotal = savedCount + revisionCount;
+
+  useEffect(() => {
+    if (!moreOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMoreOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [moreOpen]);
+
+  // Close drawer if user resizes up to desktop
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 821px)");
+    const onChange = () => {
+      if (mq.matches) setMoreOpen(false);
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  const handleSelect = (next: PageId) => {
+    setMoreOpen(false);
+    onNavigate(next);
+  };
+
+  return (
+    <>
+      <nav className="mobile-tabbar" aria-label="Bottom navigation">
+        {PRIMARY_TABS.map((tab) => {
+          const Icon = tab.icon;
+          const active = page === tab.id;
+
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              className={`mobile-tab${active ? " active" : ""}`}
+              onClick={() => handleSelect(tab.id)}
+              aria-current={active ? "page" : undefined}
+            >
+              <Icon size={20} strokeWidth={active ? 2.1 : 1.75} />
+              <span>{tab.label}</span>
+            </button>
+          );
+        })}
+
+        <button
+          type="button"
+          className={`mobile-tab${isMoreActive || moreOpen ? " active" : ""}`}
+          onClick={() => setMoreOpen((prev) => !prev)}
+          aria-expanded={moreOpen}
+          aria-haspopup="dialog"
+          aria-label="More sections"
+        >
+          <Menu size={20} strokeWidth={isMoreActive || moreOpen ? 2.1 : 1.75} />
+          <span>More</span>
+          {moreBadgeTotal > 0 && !isMoreActive && (
+            <span className="mobile-tab-dot" aria-hidden="true" />
+          )}
+        </button>
+      </nav>
+
+      <AnimatePresence>
+        {moreOpen && (
+          <motion.div
+            className="mobile-more-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.16 }}
+            onClick={() => setMoreOpen(false)}
           >
-            <Icon size={20} strokeWidth={active ? 2.1 : 1.7} />
-            <span>{tab.label}</span>
-            {tab.id === "Bookmarks" && savedCount > 0 && (
-              <span className="mobile-tab-badge">{savedCount}</span>
-            )}
-          </button>
-        );
-      })}
-    </nav>
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label="More navigation sections"
+              className="mobile-more-sheet"
+              initial={{ y: "100%" }}
+              animate={{ y: 0 }}
+              exit={{ y: "100%" }}
+              transition={{ type: "spring", stiffness: 440, damping: 40 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="sheet-handle" />
+              <div className="mobile-more-header">
+                <h3>Explore</h3>
+                <button
+                  type="button"
+                  className="icon-action"
+                  aria-label="Close menu"
+                  onClick={() => setMoreOpen(false)}
+                >
+                  <X size={19} />
+                </button>
+              </div>
+
+              <div className="mobile-more-grid">
+                {MORE_ITEMS.map((item) => {
+                  const Icon = item.icon;
+                  const active = page === item.id;
+                  const badge =
+                    item.id === "Bookmarks"
+                      ? savedCount
+                      : item.id === "Revision"
+                        ? revisionCount
+                        : 0;
+
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className={`mobile-more-item${active ? " active" : ""}`}
+                      onClick={() => handleSelect(item.id)}
+                      aria-current={active ? "page" : undefined}
+                    >
+                      <span className="mobile-more-icon" aria-hidden="true">
+                        <Icon size={18} strokeWidth={1.85} />
+                      </span>
+                      <span className="mobile-more-copy">
+                        <span className="mobile-more-label">{item.label}</span>
+                        <span className="mobile-more-desc">{item.desc}</span>
+                      </span>
+                      {badge > 0 ? (
+                        <span className="mobile-more-badge tabular">{badge}</span>
+                      ) : (
+                        <ChevronRight size={16} className="mobile-more-chevron" aria-hidden="true" />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 }

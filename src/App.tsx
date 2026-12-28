@@ -1213,6 +1213,7 @@ export default function App() {
           page={page}
           onNavigate={navigate}
           savedCount={savedCount}
+          revisionCount={metrics.inProgressCount}
         />
 
         {/* Slide-over Question Detail Sheet */}

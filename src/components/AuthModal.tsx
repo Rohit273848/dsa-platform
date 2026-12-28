@@ -19,6 +19,22 @@ type FieldErrors = {
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== "undefined" ? window.innerWidth <= 820 : false
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 820px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  return isMobile;
+}
+
 type AuthModalProps = {
   open: boolean;
   user: AuthUser | null;
@@ -47,6 +63,11 @@ export function AuthModal({
   const [formError, setFormError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [suggestSwitchToLogin, setSuggestSwitchToLogin] = useState(false);
+  const isMobile = useIsMobile();
+
+  const panelInitial = isMobile ? { y: "100%", opacity: 1 } : { x: 40, opacity: 0 };
+  const panelAnimate = isMobile ? { y: 0, opacity: 1 } : { x: 0, opacity: 1 };
+  const panelExit = isMobile ? { y: "100%", opacity: 1 } : { x: 40, opacity: 0 };
 
   const clearErrors = () => {
     setFormError(null);
@@ -194,9 +215,9 @@ export function AuthModal({
             aria-modal="true"
             aria-label={user ? "Student account" : "Sign in or create account"}
             className="sheet-panel"
-            initial={{ x: 40, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            exit={{ x: 40, opacity: 0, transition: { duration: 0.14, ease: "easeIn" } }}
+            initial={panelInitial}
+            animate={panelAnimate}
+            exit={{ ...panelExit, transition: { duration: 0.14, ease: "easeIn" } }}
             transition={{ type: "spring", stiffness: 450, damping: 42 }}
             onClick={(e) => e.stopPropagation()}
           >
