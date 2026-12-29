@@ -2030,14 +2030,15 @@ select:focus-visible {
 
 .aptitude-checklist {
   width: 100%;
-  max-width: 460px;
+  min-width: 0;
+  max-width: 520px;
   margin-top: 14px;
   display: flex;
   flex-direction: column;
 }
 
 .aptitude-checklist.has-expected {
-  max-width: 580px;
+  max-width: 680px;
 }
 
 .aptitude-check-header {
@@ -2127,8 +2128,9 @@ select:focus-visible {
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   color: var(--text-tertiary);
-  min-width: 18px;
+  min-width: 20px;
   flex-shrink: 0;
+  line-height: 1.4;
 }
 
 .aptitude-check-label {
@@ -2186,7 +2188,7 @@ select:focus-visible {
 .aptitude-topic-open {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   flex: 1;
   min-width: 0;
   padding: 0 8px 0 0;
@@ -2221,6 +2223,7 @@ select:focus-visible {
 
 .apt-formula-view {
   width: 100%;
+  min-width: 0;
   max-width: 720px;
 }
 
@@ -4528,12 +4531,28 @@ select:focus-visible {
     padding: 24px 0 20px;
   }
 
+  .aptitude-checklist,
+  .aptitude-checklist.has-expected {
+    max-width: 100%;
+  }
+
   .aptitude-check-header,
   .aptitude-phase-label,
   .aptitude-check-row {
     width: 100%;
     margin: 0;
     padding-left: 0;
+    padding-right: 0;
+    border-radius: 0;
+  }
+
+  .aptitude-check-row {
+    min-height: 48px;
+    gap: 12px;
+  }
+
+  .aptitude-topic-open {
+    gap: 12px;
     padding-right: 0;
   }
 
@@ -6450,24 +6469,75 @@ select:focus-visible {
   }
 
   .apt-formula-expr {
+    width: 100%;
+    min-width: 0;
     font-size: 15.5px;
     justify-content: flex-start;
   }
 }
 
 @media (max-width: 520px) {
-  .aptitude-topic-open {
-    flex-wrap: wrap;
-    row-gap: 6px;
-    padding-right: 0;
+  .aptitude-check-row {
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px 0;
   }
 
-  .aptitude-check-main {
-    flex: 1 1 100%;
+  .aptitude-check-row > .tick-btn {
+    margin-top: 2px;
+  }
+
+  .aptitude-check-row > .aptitude-check-num {
+    margin-top: 2px;
+    min-width: 18px;
+  }
+
+  .aptitude-check-label {
+    font-size: 14.5px;
+    line-height: 1.35;
+    overflow-wrap: break-word;
+  }
+
+  .aptitude-check-title-row {
+    gap: 6px;
   }
 
   .aptitude-expected-qs {
-    margin-left: auto;
+    min-width: 44px;
+    padding: 2px 8px;
+    font-size: 12px;
+  }
+
+  .aptitude-topic-open {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "num main main"
+      ". link expected";
+    column-gap: 10px;
+    row-gap: 6px;
+    align-items: baseline;
+    padding-right: 0;
+  }
+
+  .aptitude-topic-open .aptitude-check-num {
+    grid-area: num;
+    min-width: 18px;
+  }
+
+  .aptitude-topic-open .aptitude-check-main {
+    grid-area: main;
+  }
+
+  .aptitude-topic-open .aptitude-formulas-link {
+    grid-area: link;
+    justify-self: start;
+  }
+
+  .aptitude-topic-open .aptitude-expected-qs {
+    grid-area: expected;
+    margin-left: 0;
+    justify-self: end;
   }
 
   .sql-module-inner {
@@ -6498,6 +6568,10 @@ select:focus-visible {
   .library-header-row .segmented-item {
     font-size: 12px;
     padding: 0 4px;
+  }
+
+  .aptitude-check-label {
+    font-size: 14px;
   }
 
   .mobile-tab {

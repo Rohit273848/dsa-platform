@@ -16,10 +16,10 @@ type AptitudeTopic = {
   expectedQuestions?: string;
 };
 
-  type AptitudePhase = {
-    title: string;
-    topics: AptitudeTopic[];
-  };
+type AptitudePhase = {
+  title: string;
+  topics: AptitudeTopic[];
+};
 
 const QUANT_PHASES: AptitudePhase[] = [
   {
@@ -236,13 +236,13 @@ export function AptitudeSection() {
             className="aptitude-topic-open"
             onClick={() => setSelectedTopic(topic.name)}
           >
+            {topic.no && (
+              <span className="aptitude-check-num" aria-hidden="true">
+                {topic.no}
+              </span>
+            )}
             <span className="aptitude-check-main">
               <span className="aptitude-check-title-row">
-                {topic.no && (
-                  <span className="aptitude-check-num" aria-hidden="true">
-                    {topic.no}
-                  </span>
-                )}
                 <span className="aptitude-check-label">{topic.name}</span>
                 {topic.stars && (
                   <span
@@ -297,13 +297,13 @@ export function AptitudeSection() {
             </motion.span>
           )}
         </span>
+        {topic.no && (
+          <span className="aptitude-check-num" aria-hidden="true">
+            {topic.no}
+          </span>
+        )}
         <span className="aptitude-check-main">
           <span className="aptitude-check-title-row">
-            {topic.no && (
-              <span className="aptitude-check-num" aria-hidden="true">
-                {topic.no}
-              </span>
-            )}
             <span className="aptitude-check-label">{topic.name}</span>
             {topic.stars && (
               <span
@@ -403,17 +403,17 @@ export function AptitudeSection() {
                   <span>Expected Qs</span>
                 </div>
               )}
-                      {phases
-                        ? phases.map((phase) => (
-                          <div key={phase.title} className="aptitude-phase">
-                            <div className="aptitude-phase-label">{phase.title}</div>
-                            <div className="aptitude-phase-list">
-                              {phase.topics.map(renderTopicRow)}
-                            </div>
-                          </div>
-                      ))
-                : topics.map(renderTopicRow)}
+              {phases
+                ? phases.map((phase) => (
+                  <div key={phase.title} className="aptitude-phase">
+                    <div className="aptitude-phase-label">{phase.title}</div>
+                    <div className="aptitude-phase-list">
+                      {phase.topics.map(renderTopicRow)}
                     </div>
+                  </div>
+                ))
+                : topics.map(renderTopicRow)}
+            </div>
           </motion.section>
         )}
       </AnimatePresence>
