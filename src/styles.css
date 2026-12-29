@@ -2068,7 +2068,33 @@ select:focus-visible {
   transition: background-color 0.14s ease;
 }
 
-.aptitude-check-row:first-of-type {
+.aptitude-phase {
+  display: flex;
+  flex-direction: column;
+  margin-top: 22px;
+}
+
+.aptitude-check-header + .aptitude-phase {
+  margin-top: 6px;
+}
+
+.aptitude-phase-label {
+  padding: 0 8px 8px;
+  margin: 0 -8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.aptitude-phase-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.aptitude-checklist > .aptitude-check-row:first-of-type,
+.aptitude-phase-list > .aptitude-check-row:first-child {
   border-top: 1px solid var(--separator);
 }
 
@@ -2094,6 +2120,15 @@ select:focus-visible {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+}
+
+.aptitude-check-num {
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-tertiary);
+  min-width: 18px;
+  flex-shrink: 0;
 }
 
 .aptitude-check-label {
@@ -4494,6 +4529,7 @@ select:focus-visible {
   }
 
   .aptitude-check-header,
+  .aptitude-phase-label,
   .aptitude-check-row {
     width: 100%;
     margin: 0;
