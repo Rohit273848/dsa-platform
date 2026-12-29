@@ -1,23 +1,17 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, ChevronDown, Minus } from "lucide-react";
+import { useLearningProgress } from "../context/LearningProgressContext";
 import { getModuleTopicKeys, SQL_MODULES, type SqlModule } from "../data/sqlModules";
-import { readStore } from "../utils";
 import { ProgressBar } from "./ui";
 
-const STORAGE_KEY = "sql-module-progress";
 const ACCORDION_DURATION_MS = 320;
 
 export function SqlSection() {
   const [expandedId, setExpandedId] = useState<string | null>(null);
-  const [completed, setCompleted] = useState<Record<string, boolean>>(() =>
-    readStore(STORAGE_KEY, {})
-  );
+  const { getGroupMap, toggleItem, setManyItems } = useLearningProgress();
+  const completed = getGroupMap("sql", "modules");
   const anchorCleanupRef = useRef<(() => void) | null>(null);
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(completed));
-  }, [completed]);
 
   useEffect(() => {
     return () => {
@@ -105,27 +99,14 @@ export function SqlSection() {
   };
 
   const toggleTopic = (key: string) => {
-    setCompleted((prev) => ({
-      ...prev,
-      [key]: !prev[key],
-    }));
+    toggleItem("sql", "modules", key);
   };
 
   const toggleAllInModule = (mod: SqlModule) => {
     const keys = getModuleTopicKeys(mod);
     if (!keys.length) return;
-    setCompleted((prev) => {
-      const allDone = keys.every((k) => prev[k]);
-      const next = { ...prev };
-      for (const k of keys) {
-        if (allDone) {
-          delete next[k];
-        } else {
-          next[k] = true;
-        }
-      }
-      return next;
-    });
+    const allDone = keys.every((k) => completed[k]);
+    setManyItems("sql", "modules", keys, !allDone);
   };
 
   const renderModule = (mod: SqlModule) => {

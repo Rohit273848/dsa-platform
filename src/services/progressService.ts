@@ -78,3 +78,15 @@ export async function markQuestionSolved(payload: {
   });
   return data.progress;
 }
+
+export async function resetQuestionProgress(
+  questionId: number | string
+): Promise<ProgressRecord | null> {
+  const { data } = await api.post<{
+    success: boolean;
+    progress: ProgressRecord | null;
+  }>("/progress/reset", {
+    questionId: String(questionId),
+  });
+  return data.progress;
+}

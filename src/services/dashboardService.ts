@@ -1,5 +1,6 @@
 import { api } from "./api";
 import type { BackendActivity } from "./activityService";
+import type { LearningSummary } from "./learningService";
 
 export type DashboardStats = {
   totalSolved: number;
@@ -17,6 +18,7 @@ export type DashboardStats = {
   }>;
   dailySolved: Array<{ date: string; solved: number }>;
   recentActivity: BackendActivity[];
+  learningSummary?: LearningSummary;
 };
 
 export async function fetchDashboard(

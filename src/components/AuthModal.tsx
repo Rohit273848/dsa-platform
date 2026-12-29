@@ -250,11 +250,31 @@ export function AuthModal({
                   <div className="auth-stats-grid" aria-label="Synced cloud statistics">
                     <div className="auth-stat">
                       <strong className="tabular">{dashboard.totalSolved}</strong>
-                      <span>Solved</span>
+                      <span>DSA Solved</span>
                     </div>
                     <div className="auth-stat">
-                      <strong className="tabular">{dashboard.totalAttempted}</strong>
-                      <span>Attempted</span>
+                      <strong className="tabular">
+                        {dashboard.learningSummary?.aptitude.total ?? 0}
+                      </strong>
+                      <span>Aptitude</span>
+                    </div>
+                    <div className="auth-stat">
+                      <strong className="tabular">
+                        {dashboard.learningSummary?.sql.total ?? 0}
+                      </strong>
+                      <span>SQL Topics</span>
+                    </div>
+                    <div className="auth-stat">
+                      <strong className="tabular">
+                        {dashboard.learningSummary?.interviews.groups.done ?? 0}
+                      </strong>
+                      <span>Interviews</span>
+                    </div>
+                    <div className="auth-stat">
+                      <strong className="tabular">
+                        {dashboard.learningSummary?.tcs_nqt.total ?? 0}
+                      </strong>
+                      <span>TCS NQT</span>
                     </div>
                     <div className="auth-stat">
                       <strong className="tabular">{dashboard.totalBookmarks}</strong>
@@ -263,6 +283,10 @@ export function AuthModal({
                     <div className="auth-stat">
                       <strong className="tabular">{dashboard.currentStreak}d</strong>
                       <span>Streak</span>
+                    </div>
+                    <div className="auth-stat">
+                      <strong className="tabular">{dashboard.totalAttempted}</strong>
+                      <span>Attempted</span>
                     </div>
                   </div>
                 )}
@@ -282,7 +306,7 @@ export function AuthModal({
                 )}
 
                 <p className="sheet-footnote" style={{ marginTop: 12 }}>
-                  Your progress, bookmarks, and activity are synced to MongoDB. Questions stay loaded locally.
+                  Your DSA, aptitude, SQL, interview, and TCS NQT progress is synced to your account in MongoDB.
                 </p>
 
                 <button

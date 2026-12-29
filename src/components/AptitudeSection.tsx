@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Calculator, Check, ChevronRight, MessageSquareText, Puzzle } from "lucide-react";
+import { useLearningProgress } from "../context/LearningProgressContext";
 import { APTITUDE_FORMULAS } from "../data/aptitude";
-import { readStore } from "../utils";
 import { AptitudeFormulaView } from "./AptitudeFormulaView";
 import { SegmentedControl } from "./ui";
 
@@ -75,29 +75,11 @@ const QUANT_PHASES: AptitudePhase[] = [
 
 const QUANT_TOPICS: AptitudeTopic[] = QUANT_PHASES.flatMap((phase) => phase.topics);
 
-const LEGACY_QUANT_NAME_MAP: Record<string, string> = {
-  "Simplification, BODMAS & Number System": "Simplification & Number System",
-  "Ratio Proportion": "Ratio & Proportion",
-  "Profit Loss": "Profit, Loss & Discount",
-  "Mixture Alligation": "Mixtures & Alligation",
-  "Time Speed Dist": "Time, Speed & Distance",
-  "SI CI": "SI & CI",
-};
-
 const STAR_LABELS: Record<1 | 2 | 3, string> = {
   3: "Most important topic",
   2: "Important topic",
   1: "Lower priority topic",
 };
-
-function migrateQuantChecks(raw: Record<string, boolean>): Record<string, boolean> {
-  const next: Record<string, boolean> = {};
-  for (const [key, value] of Object.entries(raw)) {
-    const mapped = LEGACY_QUANT_NAME_MAP[key] ?? key;
-    next[mapped] = Boolean(next[mapped] || value);
-  }
-  return next;
-}
 
 const VERBAL_TOPICS: AptitudeTopic[] = [
   { name: "Articles", stars: 1 },
@@ -118,12 +100,6 @@ const REASONING_TOPICS: AptitudeTopic[] = [
   { name: "Puzzles", stars: 1 },
   { name: "Calendar", stars: 1 },
 ];
-
-const STORAGE_KEYS: Record<AptitudeSubsection, string> = {
-  quantitative: "aptitude-quant-topics",
-  verbal: "aptitude-verbal-topics",
-  reasoning: "aptitude-reasoning-topics",
-};
 
 const TOPICS_BY_SUBSECTION: Record<AptitudeSubsection, AptitudeTopic[]> = {
   quantitative: QUANT_TOPICS,
@@ -163,19 +139,8 @@ const SUBSECTIONS: Array<{
 export function AptitudeSection() {
   const [active, setActive] = useState<AptitudeSubsection>("quantitative");
   const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
-  const [checkedBySection, setCheckedBySection] = useState<
-    Record<AptitudeSubsection, Record<string, boolean>>
-  >(() => ({
-    quantitative: migrateQuantChecks(readStore(STORAGE_KEYS.quantitative, {})),
-    verbal: readStore(STORAGE_KEYS.verbal, {}),
-    reasoning: readStore(STORAGE_KEYS.reasoning, {}),
-  }));
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.quantitative, JSON.stringify(checkedBySection.quantitative));
-    localStorage.setItem(STORAGE_KEYS.verbal, JSON.stringify(checkedBySection.verbal));
-    localStorage.setItem(STORAGE_KEYS.reasoning, JSON.stringify(checkedBySection.reasoning));
-  }, [checkedBySection]);
+  const { state: learningState, toggleItem } = useLearningProgress();
+  const checkedBySection = learningState.aptitude;
 
   const current = SUBSECTIONS.find((item) => item.id === active) ?? SUBSECTIONS[0];
   const Icon = current.icon;
@@ -191,13 +156,7 @@ export function AptitudeSection() {
   };
 
   const toggleTopic = (topicName: string) => {
-    setCheckedBySection((prev) => ({
-      ...prev,
-      [current.id]: {
-        ...prev[current.id],
-        [topicName]: !prev[current.id][topicName],
-      },
-    }));
+    toggleItem("aptitude", current.id, topicName);
   };
 
   const renderTopicRow = (topic: AptitudeTopic) => {

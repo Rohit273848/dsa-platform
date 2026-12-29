@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type MouseEvent } from "react";
+import { useMemo, useState, type MouseEvent } from "react";
 import { AnimatePresence, motion, type MotionStyle } from "framer-motion";
 import {
   ArrowLeft,
@@ -22,13 +22,13 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
+import { useLearningProgress } from "../context/LearningProgressContext";
 import {
   INTERVIEW_SUBJECTS,
   type InterviewIconKey,
   type InterviewLevel,
   type InterviewSubject,
 } from "../data/interviewSubjects";
-import { readStore } from "../utils";
 import { PageHeader } from "./ui";
 
 const ICON_MAP: Record<InterviewIconKey, typeof Boxes> = {
@@ -46,9 +46,6 @@ const ICON_MAP: Record<InterviewIconKey, typeof Boxes> = {
   container: Container,
   cloud: Cloud,
 };
-
-const DONE_STORAGE_KEY = "iq-done-v1";
-const REVISION_STORAGE_KEY = "iq-revision-v1";
 
 type LevelFilter = "All" | InterviewLevel | "Revision";
 
@@ -124,20 +121,9 @@ export function InterviewSection({ dark }: InterviewSectionProps) {
   const [questionQuery, setQuestionQuery] = useState("");
   const [levelFilter, setLevelFilter] = useState<LevelFilter>("All");
 
-  const [doneMap, setDoneMap] = useState<Record<string, boolean>>(() =>
-    readStore(DONE_STORAGE_KEY, {})
-  );
-  const [revisionMap, setRevisionMap] = useState<Record<string, boolean>>(() =>
-    readStore(REVISION_STORAGE_KEY, {})
-  );
-
-  useEffect(() => {
-    localStorage.setItem(DONE_STORAGE_KEY, JSON.stringify(doneMap));
-  }, [doneMap]);
-
-  useEffect(() => {
-    localStorage.setItem(REVISION_STORAGE_KEY, JSON.stringify(revisionMap));
-  }, [revisionMap]);
+  const { getGroupMap, toggleItem } = useLearningProgress();
+  const doneMap = getGroupMap("interviews", "done");
+  const revisionMap = getGroupMap("interviews", "revision");
 
   const filteredSubjects = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -163,11 +149,11 @@ export function InterviewSection({ dark }: InterviewSectionProps) {
   };
 
   const toggleDone = (id: string) => {
-    setDoneMap((prev) => ({ ...prev, [id]: !prev[id] }));
+    toggleItem("interviews", "done", id);
   };
 
   const toggleRevision = (id: string) => {
-    setRevisionMap((prev) => ({ ...prev, [id]: !prev[id] }));
+    toggleItem("interviews", "revision", id);
   };
 
   const subjectQuestions = selectedSubject?.questions ?? [];
