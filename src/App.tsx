@@ -1083,7 +1083,7 @@ export default function App() {
                 {page === "SQL" && <SqlSection />}
 
                 {/* ================= TCS NQT ================= */}
-                {page === "TCS NQT" && <TcsNqtSection />}
+                {page === "TCS NQT" && <TcsNqtSection dark={dark} />}
 
                 {/* ================= INTERVIEWS ================= */}
                 {page === "Interviews" && <InterviewSection dark={dark} />}

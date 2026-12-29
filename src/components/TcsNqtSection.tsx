@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  ArrowLeft,
   ArrowUpRight,
   Check,
   ChevronDown,
@@ -14,8 +15,67 @@ import {
   TCS_NQT_QUESTIONS,
   type TcsNqtQuestion,
 } from "../data/tcsNqtQuestions";
+import {
+  TCS_PROCESS_STEPS,
+  TCS_PROCESS_STORAGE_KEY,
+} from "../data/tcsNqtProcess";
+import {
+  TCS_NQT_SUBSECTIONS,
+  type TcsNqtSubsectionId,
+} from "../data/tcsNqtSections";
+import {
+  getSectionTrackableIds,
+  TCS_IQ_STORAGE_KEY,
+  TCS_INTERVIEW_QA_SECTIONS,
+} from "../data/tcsInterviewQuestions";
+import {
+  TCS_ROADMAP_PHASES,
+  TCS_ROADMAP_STORAGE_KEY,
+} from "../data/tcsMasterRoadmap";
+import {
+  getInterviewDayTrackableIds,
+  TCS_INTERVIEW_DAY_STORAGE_KEY,
+} from "../data/tcsInterviewDay";
+import {
+  getForgottenTrackableIds,
+  TCS_FORGOTTEN_STORAGE_KEY,
+} from "../data/tcsOftenForgotten";
+import { getHrTrackableIds, TCS_HR_STORAGE_KEY } from "../data/tcsHrRound";
+import {
+  TCS_MR_LEADERSHIP_QUESTIONS,
+  TCS_MR_SCENARIOS,
+  TCS_MR_STORAGE_KEY,
+} from "../data/tcsManagerialRound";
+import {
+  TCS_PROJECT_PREP_STORAGE_KEY,
+  TCS_PROJECT_QUESTIONS,
+} from "../data/tcsProjectPrep";
+import {
+  TCS_TECH_CHECKLIST_STORAGE_KEY,
+  TCS_TECHNICAL_TOPICS,
+} from "../data/tcsTechnicalChecklist";
 import { readStore } from "../utils";
-import { DifficultyLabel, LeetCodeLogo, ProgressBar, SegmentedControl } from "./ui";
+import { TcsHrRoundView } from "./TcsHrRoundView";
+import { TcsInterviewDayView } from "./TcsInterviewDayView";
+import { TcsInterviewProcessView } from "./TcsInterviewProcessView";
+import { TcsInterviewQuestionsView } from "./TcsInterviewQuestionsView";
+import { TcsManagerialRoundView } from "./TcsManagerialRoundView";
+import { TcsMasterRoadmapView } from "./TcsMasterRoadmapView";
+import { TcsOftenForgottenView } from "./TcsOftenForgottenView";
+import { TcsProjectPrepView } from "./TcsProjectPrepView";
+import {
+  TCS_READINESS_STORAGE_KEY,
+  TcsReadinessHero,
+} from "./TcsReadinessHero";
+import { TcsTechnicalChecklistView } from "./TcsTechnicalChecklistView";
+import { EditorialCard } from "./TopicCard";
+import {
+  DifficultyLabel,
+  LeetCodeLogo,
+  PageHeader,
+  ProgressBar,
+  SegmentedControl,
+} from "./ui";
 
 const STORAGE_KEY = "tcs-nqt-progress";
 
@@ -62,9 +122,40 @@ function IoBlock({ label, value }: { label: string; value: string }) {
   );
 }
 
-export function TcsNqtSection() {
+export function TcsNqtSection({ dark }: { dark: boolean }) {
+  const [activeSection, setActiveSection] = useState<TcsNqtSubsectionId | null>(null);
   const [completed, setCompleted] = useState<Record<string, boolean>>(() =>
     readStore(STORAGE_KEY, {})
+  );
+  const [processReviewed, setProcessReviewed] = useState<Record<string, boolean>>(() =>
+    readStore(TCS_PROCESS_STORAGE_KEY, {})
+  );
+  const [techChecked, setTechChecked] = useState<Record<string, boolean>>(() =>
+    readStore(TCS_TECH_CHECKLIST_STORAGE_KEY, {})
+  );
+  const [iqReviewed, setIqReviewed] = useState<Record<string, boolean>>(() =>
+    readStore(TCS_IQ_STORAGE_KEY, {})
+  );
+  const [projectReviewed, setProjectReviewed] = useState<Record<string, boolean>>(() =>
+    readStore(TCS_PROJECT_PREP_STORAGE_KEY, {})
+  );
+  const [mrReviewed, setMrReviewed] = useState<Record<string, boolean>>(() =>
+    readStore(TCS_MR_STORAGE_KEY, {})
+  );
+  const [hrReviewed, setHrReviewed] = useState<Record<string, boolean>>(() =>
+    readStore(TCS_HR_STORAGE_KEY, {})
+  );
+  const [forgottenReviewed, setForgottenReviewed] = useState<Record<string, boolean>>(() =>
+    readStore(TCS_FORGOTTEN_STORAGE_KEY, {})
+  );
+  const [dayReviewed, setDayReviewed] = useState<Record<string, boolean>>(() =>
+    readStore(TCS_INTERVIEW_DAY_STORAGE_KEY, {})
+  );
+  const [roadmapDone, setRoadmapDone] = useState<Record<string, boolean>>(() =>
+    readStore(TCS_ROADMAP_STORAGE_KEY, {})
+  );
+  const [readinessChecked, setReadinessChecked] = useState<Record<string, boolean>>(() =>
+    readStore(TCS_READINESS_STORAGE_KEY, {})
   );
   const [openIds, setOpenIds] = useState<Record<string, boolean>>(() => {
     const first = TCS_NQT_QUESTIONS[0];
@@ -76,6 +167,110 @@ export function TcsNqtSection() {
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(completed));
   }, [completed]);
+
+  useEffect(() => {
+    localStorage.setItem(TCS_PROCESS_STORAGE_KEY, JSON.stringify(processReviewed));
+  }, [processReviewed]);
+
+  useEffect(() => {
+    localStorage.setItem(TCS_TECH_CHECKLIST_STORAGE_KEY, JSON.stringify(techChecked));
+  }, [techChecked]);
+
+  useEffect(() => {
+    localStorage.setItem(TCS_IQ_STORAGE_KEY, JSON.stringify(iqReviewed));
+  }, [iqReviewed]);
+
+  useEffect(() => {
+    localStorage.setItem(TCS_PROJECT_PREP_STORAGE_KEY, JSON.stringify(projectReviewed));
+  }, [projectReviewed]);
+
+  useEffect(() => {
+    localStorage.setItem(TCS_MR_STORAGE_KEY, JSON.stringify(mrReviewed));
+  }, [mrReviewed]);
+
+  useEffect(() => {
+    localStorage.setItem(TCS_HR_STORAGE_KEY, JSON.stringify(hrReviewed));
+  }, [hrReviewed]);
+
+  useEffect(() => {
+    localStorage.setItem(TCS_FORGOTTEN_STORAGE_KEY, JSON.stringify(forgottenReviewed));
+  }, [forgottenReviewed]);
+
+  useEffect(() => {
+    localStorage.setItem(TCS_INTERVIEW_DAY_STORAGE_KEY, JSON.stringify(dayReviewed));
+  }, [dayReviewed]);
+
+  useEffect(() => {
+    localStorage.setItem(TCS_ROADMAP_STORAGE_KEY, JSON.stringify(roadmapDone));
+  }, [roadmapDone]);
+
+  useEffect(() => {
+    localStorage.setItem(
+      TCS_READINESS_STORAGE_KEY,
+      JSON.stringify(readinessChecked)
+    );
+  }, [readinessChecked]);
+
+  const processStats = useMemo(() => {
+    const total = TCS_PROCESS_STEPS.length;
+    const done = TCS_PROCESS_STEPS.filter((s) => processReviewed[s.id]).length;
+    return { total, done };
+  }, [processReviewed]);
+
+  const techStats = useMemo(() => {
+    const items = TCS_TECHNICAL_TOPICS.flatMap((topic) => topic.items);
+    const total = items.length;
+    const done = items.filter((item) => techChecked[item.id]).length;
+    return { total, done };
+  }, [techChecked]);
+
+  const iqStats = useMemo(() => {
+    const ids = TCS_INTERVIEW_QA_SECTIONS.flatMap(getSectionTrackableIds);
+    const total = ids.length;
+    const done = ids.filter((id) => iqReviewed[id]).length;
+    return { total, done };
+  }, [iqReviewed]);
+
+  const projectStats = useMemo(() => {
+    const total = TCS_PROJECT_QUESTIONS.length;
+    const done = TCS_PROJECT_QUESTIONS.filter((q) => projectReviewed[q.id]).length;
+    return { total, done };
+  }, [projectReviewed]);
+
+  const mrStats = useMemo(() => {
+    const total = TCS_MR_LEADERSHIP_QUESTIONS.length + TCS_MR_SCENARIOS.length;
+    const done =
+      TCS_MR_LEADERSHIP_QUESTIONS.filter((q) => mrReviewed[q.id]).length +
+      TCS_MR_SCENARIOS.filter((s) => mrReviewed[s.id]).length;
+    return { total, done };
+  }, [mrReviewed]);
+
+  const hrStats = useMemo(() => {
+    const ids = getHrTrackableIds();
+    const total = ids.length;
+    const done = ids.filter((id) => hrReviewed[id]).length;
+    return { total, done };
+  }, [hrReviewed]);
+
+  const forgottenStats = useMemo(() => {
+    const ids = getForgottenTrackableIds();
+    const total = ids.length;
+    const done = ids.filter((id) => forgottenReviewed[id]).length;
+    return { total, done };
+  }, [forgottenReviewed]);
+
+  const dayStats = useMemo(() => {
+    const ids = getInterviewDayTrackableIds();
+    const total = ids.length;
+    const done = ids.filter((id) => dayReviewed[id]).length;
+    return { total, done };
+  }, [dayReviewed]);
+
+  const roadmapStats = useMemo(() => {
+    const total = TCS_ROADMAP_PHASES.length;
+    const done = TCS_ROADMAP_PHASES.filter((p) => roadmapDone[p.id]).length;
+    return { total, done };
+  }, [roadmapDone]);
 
   const stats = useMemo(() => {
     const total = TCS_NQT_QUESTIONS.length;
@@ -317,90 +512,330 @@ export function TcsNqtSection() {
     );
   };
 
+  const openSubsection = (id: TcsNqtSubsectionId) => {
+    setActiveSection(id);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
-    <div className="nqt-page">
-      <div className="library-header-row nqt-header-row">
-        <div className="page-header-copy">
-          <div className="page-eyebrow">Placement Prep</div>
-          <h1>TCS NQT</h1>
-          <p className="nqt-subtitle">
-            Frequently asked coding questions with clean problem statements and sample cases.
-          </p>
-        </div>
-
-        <div className="sql-overall-progress" aria-label="TCS NQT progress">
-          <div className="sql-overall-top">
-            <span className="tabular">
-              {stats.done} of {stats.total} solved
-            </span>
-            <strong className="tabular">{stats.pct}%</strong>
-          </div>
-          <ProgressBar value={stats.pct} variant="thin" />
-        </div>
-      </div>
-
-      <div className="nqt-toolbar">
-        <div className="search-pill nqt-search">
-          <Search size={14} />
-          <input
-            type="text"
-            placeholder="Search questions..."
-            aria-label="Search TCS NQT questions"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
+    <AnimatePresence mode="wait">
+      {activeSection === null ? (
+        <motion.div
+          key="nqt-hub"
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -4 }}
+          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <PageHeader
+            eyebrow="Placement Prep"
+            title="TCS NQT"
+            description="Focused practice for your placement round."
           />
-          {query && (
-            <button
-              type="button"
-              className="search-clear"
-              aria-label="Clear search"
-              onClick={() => setQuery("")}
-            >
-              <X size={11} strokeWidth={2.5} />
-            </button>
-          )}
-        </div>
 
-        <SegmentedControl<StatusFilter>
-          ariaLabel="Filter TCS NQT questions by status"
-          layoutId="nqt-status-thumb"
-          value={statusFilter}
-          onChange={setStatusFilter}
-          items={[
-            { id: "all", label: "All", count: stats.total },
-            { id: "todo", label: "Todo", count: stats.todo },
-            { id: "done", label: "Solved", count: stats.done },
-          ]}
-        />
-      </div>
+          <TcsReadinessHero
+            checked={readinessChecked}
+            onToggle={(id) =>
+              setReadinessChecked((prev) => ({ ...prev, [id]: !prev[id] }))
+            }
+          />
 
-      {filteredQuestions.length > 0 ? (
-        <section className="nqt-list" aria-label="TCS NQT coding questions">
-          {filteredQuestions.map(renderQuestion)}
-        </section>
+          <div className="editorial-topic-grid" aria-label="TCS NQT subsections">
+            {TCS_NQT_SUBSECTIONS.map((section, idx) => {
+              const cardCounts =
+                section.id === "interview-process"
+                  ? processStats
+                  : section.id === "technical-checklist"
+                    ? techStats
+                    : section.id === "interview-qa"
+                      ? iqStats
+                      : section.id === "project-prep"
+                        ? projectStats
+                        : section.id === "managerial-round"
+                          ? mrStats
+                          : section.id === "hr-round"
+                            ? hrStats
+                            : section.id === "often-forgotten"
+                              ? forgottenStats
+                              : section.id === "interview-day"
+                                ? dayStats
+                                : section.id === "master-roadmap"
+                                  ? roadmapStats
+                                  : section.id === "pyq"
+                                    ? { total: stats.total, done: stats.done }
+                                    : { total: 0, done: 0 };
+
+              return (
+                <EditorialCard
+                  key={section.id}
+                  number={section.number}
+                  eyebrow={section.eyebrow}
+                  title={section.title}
+                  description={section.description}
+                  icon={section.icon}
+                  variant={section.variant}
+                  palette={dark ? section.dark : section.light}
+                  total={cardCounts.total}
+                  solved={cardCounts.done}
+                  index={idx}
+                  unitLabel={section.unitLabel}
+                  exploreLabel={section.exploreLabel}
+                  continueLabel={section.continueLabel}
+                  completedLabel={section.completedLabel}
+                  onClick={() => openSubsection(section.id)}
+                />
+              );
+            })}
+          </div>
+        </motion.div>
+      ) : activeSection === "interview-process" ? (
+        <motion.div
+          key="nqt-section-interview-process"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <TcsInterviewProcessView
+            reviewed={processReviewed}
+            onToggleReviewed={(id) =>
+              setProcessReviewed((prev) => ({ ...prev, [id]: !prev[id] }))
+            }
+            onBack={() => setActiveSection(null)}
+          />
+        </motion.div>
+      ) : activeSection === "technical-checklist" ? (
+        <motion.div
+          key="nqt-section-technical-checklist"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <TcsTechnicalChecklistView
+            dark={dark}
+            checked={techChecked}
+            onToggleChecked={(id) =>
+              setTechChecked((prev) => ({ ...prev, [id]: !prev[id] }))
+            }
+            onBack={() => setActiveSection(null)}
+          />
+        </motion.div>
+      ) : activeSection === "interview-qa" ? (
+        <motion.div
+          key="nqt-section-interview-qa"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <TcsInterviewQuestionsView
+            dark={dark}
+            reviewed={iqReviewed}
+            onToggleReviewed={(id) =>
+              setIqReviewed((prev) => ({ ...prev, [id]: !prev[id] }))
+            }
+            onBack={() => setActiveSection(null)}
+          />
+        </motion.div>
+      ) : activeSection === "project-prep" ? (
+        <motion.div
+          key="nqt-section-project-prep"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <TcsProjectPrepView
+            reviewed={projectReviewed}
+            onToggleReviewed={(id) =>
+              setProjectReviewed((prev) => ({ ...prev, [id]: !prev[id] }))
+            }
+            onBack={() => setActiveSection(null)}
+          />
+        </motion.div>
+      ) : activeSection === "managerial-round" ? (
+        <motion.div
+          key="nqt-section-managerial-round"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <TcsManagerialRoundView
+            reviewed={mrReviewed}
+            onToggleReviewed={(id) =>
+              setMrReviewed((prev) => ({ ...prev, [id]: !prev[id] }))
+            }
+            onBack={() => setActiveSection(null)}
+          />
+        </motion.div>
+      ) : activeSection === "hr-round" ? (
+        <motion.div
+          key="nqt-section-hr-round"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <TcsHrRoundView
+            reviewed={hrReviewed}
+            onToggleReviewed={(id) =>
+              setHrReviewed((prev) => ({ ...prev, [id]: !prev[id] }))
+            }
+            onBack={() => setActiveSection(null)}
+          />
+        </motion.div>
+      ) : activeSection === "often-forgotten" ? (
+        <motion.div
+          key="nqt-section-often-forgotten"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <TcsOftenForgottenView
+            reviewed={forgottenReviewed}
+            onToggleReviewed={(id) =>
+              setForgottenReviewed((prev) => ({ ...prev, [id]: !prev[id] }))
+            }
+            onBack={() => setActiveSection(null)}
+          />
+        </motion.div>
+      ) : activeSection === "interview-day" ? (
+        <motion.div
+          key="nqt-section-interview-day"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <TcsInterviewDayView
+            reviewed={dayReviewed}
+            onToggleReviewed={(id) =>
+              setDayReviewed((prev) => ({ ...prev, [id]: !prev[id] }))
+            }
+            onBack={() => setActiveSection(null)}
+          />
+        </motion.div>
+      ) : activeSection === "master-roadmap" ? (
+        <motion.div
+          key="nqt-section-master-roadmap"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <TcsMasterRoadmapView
+            completed={roadmapDone}
+            onToggleCompleted={(id) =>
+              setRoadmapDone((prev) => ({ ...prev, [id]: !prev[id] }))
+            }
+            onBack={() => setActiveSection(null)}
+          />
+        </motion.div>
       ) : (
-        <div className="empty-state">
-          <CircleHelp size={30} strokeWidth={1.5} />
-          <h3>No matching questions</h3>
-          <p>
-            {statusFilter === "done" && stats.done === 0
-              ? "Check off a question once you solve it to track it here."
-              : "Try clearing your search or switching the status filter."}
-          </p>
-          {(query.trim() || statusFilter !== "all") && (
-            <button
-              type="button"
-              className="link-action"
-              onClick={() => {
-                setQuery("");
-                setStatusFilter("all");
-              }}
-            >
-              Reset filters
-            </button>
+        <motion.div
+          key={`nqt-section-${activeSection}`}
+          className="nqt-page"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <button
+            type="button"
+            className="iq-back-btn"
+            onClick={() => setActiveSection(null)}
+          >
+            <ArrowLeft size={16} strokeWidth={2} />
+            <span>All TCS NQT sections</span>
+          </button>
+
+          <div className="library-header-row nqt-header-row">
+            <div className="page-header-copy">
+              <div className="page-eyebrow">TCS NQT</div>
+              <h1>Previous Year Questions</h1>
+              <p className="nqt-subtitle">
+                Frequently asked coding questions with clean problem statements and sample cases.
+              </p>
+            </div>
+
+            <div className="sql-overall-progress" aria-label="Previous year questions progress">
+              <div className="sql-overall-top">
+                <span className="tabular">
+                  {stats.done} of {stats.total} solved
+                </span>
+                <strong className="tabular">{stats.pct}%</strong>
+              </div>
+              <ProgressBar value={stats.pct} variant="thin" />
+            </div>
+          </div>
+
+          <div className="nqt-toolbar">
+            <div className="search-pill nqt-search">
+              <Search size={14} />
+              <input
+                type="text"
+                placeholder="Search questions..."
+                aria-label="Search TCS NQT questions"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+              {query && (
+                <button
+                  type="button"
+                  className="search-clear"
+                  aria-label="Clear search"
+                  onClick={() => setQuery("")}
+                >
+                  <X size={11} strokeWidth={2.5} />
+                </button>
+              )}
+            </div>
+
+            <SegmentedControl<StatusFilter>
+              ariaLabel="Filter TCS NQT questions by status"
+              layoutId="nqt-status-thumb"
+              value={statusFilter}
+              onChange={setStatusFilter}
+              items={[
+                { id: "all", label: "All", count: stats.total },
+                { id: "todo", label: "Todo", count: stats.todo },
+                { id: "done", label: "Solved", count: stats.done },
+              ]}
+            />
+          </div>
+
+          {filteredQuestions.length > 0 ? (
+            <section className="nqt-list" aria-label="TCS NQT coding questions">
+              {filteredQuestions.map(renderQuestion)}
+            </section>
+          ) : (
+            <div className="empty-state">
+              <CircleHelp size={30} strokeWidth={1.5} />
+              <h3>No matching questions</h3>
+              <p>
+                {statusFilter === "done" && stats.done === 0
+                  ? "Check off a question once you solve it to track it here."
+                  : "Try clearing your search or switching the status filter."}
+              </p>
+              {(query.trim() || statusFilter !== "all") && (
+                <button
+                  type="button"
+                  className="link-action"
+                  onClick={() => {
+                    setQuery("");
+                    setStatusFilter("all");
+                  }}
+                >
+                  Reset filters
+                </button>
+              )}
+            </div>
           )}
-        </div>
+        </motion.div>
       )}
-    </div>
+    </AnimatePresence>
   );
 }

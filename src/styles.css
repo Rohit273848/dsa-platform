@@ -3085,6 +3085,671 @@ select:focus-visible {
   background: var(--accent-soft);
 }
 
+/* TCS Interview Process Guide */
+.nqt-process-tracks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.nqt-track-card {
+  padding: 14px 15px;
+  border-radius: 12px;
+  background: var(--surface-input);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nqt-track-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.nqt-track-head strong {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.nqt-track-tier {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.nqt-track-focus {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: var(--text-secondary);
+}
+
+.nqt-track-rule {
+  margin: auto 0 0;
+  padding-top: 6px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-tertiary);
+  border-top: 1px solid var(--separator);
+}
+
+.nqt-process-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
+  background: var(--surface-input);
+}
+
+.nqt-process-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.nqt-process-table th {
+  text-align: left;
+  padding: 10px 13px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  border-bottom: 1px solid var(--separator);
+  white-space: nowrap;
+}
+
+.nqt-process-table td {
+  padding: 10px 13px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--separator);
+}
+
+.nqt-process-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.nqt-process-table .is-right {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.nqt-pt-part {
+  color: var(--text-tertiary);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.nqt-pt-sec {
+  color: var(--text);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.nqt-pt-time {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.nqt-bullet-label {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.nqt-process-list .nqt-item-num {
+  width: 26px;
+}
+
+.nqt-check-row-btn {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nqt-qa-list .nqt-item-num {
+  width: 30px;
+}
+
+.nqt-qa-subsection {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nqt-qa-subheading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.nqt-schema-banner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.nqt-ordered-list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-width: 64ch;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.nqt-qa-sample-card {
+  margin-top: 26px;
+  padding: 20px 22px;
+  border-radius: 14px;
+  background: var(--surface-input);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nqt-qa-sample-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+.nqt-qa-sample-card > p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  max-width: 66ch;
+}
+
+.nqt-coding-table .nqt-ct-check {
+  width: 44px;
+}
+
+.nqt-coding-table tr.is-done .nqt-ct-problem {
+  color: var(--text-tertiary);
+}
+
+.nqt-priority-stars {
+  color: #d97706;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.app.dark .nqt-priority-stars {
+  color: #fbbf24;
+}
+
+.nqt-roadmap-row {
+  align-items: flex-start;
+  padding: 16px 0;
+}
+
+.nqt-roadmap-row .tick-btn,
+.nqt-roadmap-row .nqt-item-num {
+  margin-top: 2px;
+}
+
+.nqt-roadmap-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+.nqt-roadmap-desc {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.nqt-phase-priority {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-input);
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+.nqt-phase-priority.is-highest {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* ==========================================================================
+   TCS NQT — Digital + Prime Readiness Hero Cockpit
+   ========================================================================== */
+
+.nqt-readiness-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  margin-bottom: 28px;
+  padding: 26px 28px 24px;
+  border-radius: 28px;
+  background:
+    radial-gradient(120% 100% at 0% 0%, #1a2844 0%, #0f1625 56%, #0c121e 100%);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow:
+    0 24px 52px -28px rgba(15, 23, 42, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: #f1f5f9;
+  transition: border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.app.dark .nqt-readiness-hero {
+  background:
+    radial-gradient(120% 100% at 0% 0%, #182339 0%, #101521 58%, #0d111a 100%);
+  border-color: rgba(148, 163, 184, 0.16);
+  box-shadow:
+    0 26px 56px -26px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.nqt-readiness-hero.is-complete {
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
+.nqt-rh-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(56px);
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.42;
+}
+
+.nqt-rh-glow-a {
+  width: 240px;
+  height: 240px;
+  top: -100px;
+  left: -60px;
+  background: rgba(59, 130, 246, 0.45);
+}
+
+.nqt-rh-glow-b {
+  width: 260px;
+  height: 260px;
+  right: -80px;
+  bottom: -120px;
+  background: rgba(16, 185, 129, 0.34);
+}
+
+.nqt-rh-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.nqt-rh-summary {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-width: 0;
+  flex: 1;
+}
+
+.nqt-rh-ring-wrap {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.nqt-rh-ring {
+  transform: rotate(-90deg);
+  display: block;
+}
+
+.nqt-rh-ring-track {
+  stroke: rgba(255, 255, 255, 0.11);
+}
+
+.nqt-rh-ring-progress {
+  filter: drop-shadow(0 0 8px rgba(52, 211, 153, 0.32));
+}
+
+.nqt-rh-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.nqt-rh-ring-center strong {
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #f8fafc;
+}
+
+.nqt-rh-ring-center span {
+  margin-top: 3px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(203, 213, 225, 0.72);
+}
+
+.nqt-rh-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.nqt-rh-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nqt-rh-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+  color: rgba(191, 219, 254, 0.9);
+}
+
+.nqt-rh-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.85);
+}
+
+.nqt-rh-status {
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+}
+
+.nqt-rh-status.is-complete {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #a7f3d0;
+}
+
+.nqt-rh-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 2.5vw, 31px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+  color: #f8fafc;
+}
+
+.nqt-rh-meta {
+  margin: 0;
+  font-size: 14px;
+  color: rgba(203, 213, 225, 0.78);
+}
+
+.nqt-rh-meta span {
+  color: #f8fafc;
+  font-weight: 600;
+}
+
+.nqt-rh-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f8fafc;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s var(--ease);
+}
+
+.nqt-rh-toggle:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.26);
+}
+
+.nqt-rh-chevron {
+  transition: transform 0.24s var(--ease);
+}
+
+.nqt-readiness-hero.is-open .nqt-rh-chevron {
+  transform: rotate(180deg);
+}
+
+.nqt-rh-segments {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 20px;
+}
+
+.nqt-rh-segment {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  transition: background-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.nqt-rh-segment.is-done {
+  background: linear-gradient(90deg, #60a5fa, #34d399);
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.45);
+}
+
+.nqt-rh-body {
+  padding-top: 20px;
+}
+
+.nqt-rh-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.nqt-rh-tile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: rgba(241, 245, 249, 0.9);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s var(--ease);
+}
+
+.nqt-rh-tile:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.nqt-rh-tile.is-done {
+  background: rgba(16, 185, 129, 0.13);
+  border-color: rgba(52, 211, 153, 0.42);
+}
+
+.nqt-rh-tile.is-done:hover {
+  background: rgba(16, 185, 129, 0.18);
+}
+
+.nqt-rh-check {
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  border: 1.6px solid rgba(203, 213, 225, 0.36);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #06281c;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.nqt-rh-tile:hover .nqt-rh-check:not(.is-done) {
+  border-color: #6ee7b7;
+}
+
+.nqt-rh-check.is-done {
+  background: #34d399;
+  border-color: #34d399;
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.4);
+}
+
+.nqt-rh-tile-label {
+  flex: 1;
+  min-width: 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.008em;
+  color: #f1f5f9;
+}
+
+.nqt-rh-tile.is-done .nqt-rh-tile-label {
+  color: #d1fae5;
+}
+
+.nqt-rh-tile-num {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(148, 163, 184, 0.62);
+  flex-shrink: 0;
+}
+
+.nqt-rh-tile.is-done .nqt-rh-tile-num {
+  color: rgba(110, 231, 183, 0.72);
+}
+
+@media (max-width: 1080px) {
+  .nqt-rh-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .nqt-readiness-hero {
+    padding: 22px 18px 20px;
+    border-radius: 24px;
+  }
+
+  .nqt-rh-summary {
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .nqt-rh-ring-wrap {
+    width: 84px;
+    height: 84px;
+  }
+
+  .nqt-rh-ring {
+    width: 84px;
+    height: 84px;
+  }
+
+  .nqt-rh-ring-center strong {
+    font-size: 20px;
+  }
+
+  .nqt-rh-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nqt-process-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: var(--surface-input);
+  max-width: 66ch;
+}
+
+.nqt-process-tip-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+
+.nqt-process-tip p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.52;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 780px) {
+  .nqt-process-tracks {
+    grid-template-columns: 1fr;
+  }
+}
+
 .filter-toolbar {
   display: flex;
   align-items: center;

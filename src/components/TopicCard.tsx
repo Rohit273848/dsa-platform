@@ -1,36 +1,55 @@
 import { motion, type MotionStyle } from "framer-motion";
-import { ArrowRight, Check } from "lucide-react";
-import { getTopicConfig, getTopicDisplayTitle } from "../data/topicConfig";
+import { ArrowRight, Check, type LucideIcon } from "lucide-react";
+import {
+  getTopicConfig,
+  getTopicDisplayTitle,
+  type TopicPalette,
+  type TopicVariant,
+} from "../data/topicConfig";
 
-export type TopicCardProps = {
-  categoryKey: string;
-  index: number;
+export type EditorialCardProps = {
+  number: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  icon: LucideIcon;
+  variant: TopicVariant;
+  palette: TopicPalette;
   total: number;
   solved: number;
-  dark: boolean;
+  index?: number;
+  unitLabel?: string;
+  exploreLabel?: string;
+  continueLabel?: string;
+  completedLabel?: string;
   onClick: () => void;
 };
 
-export function TopicCard({
-  categoryKey,
-  index,
+export function EditorialCard({
+  number,
+  eyebrow,
+  title,
+  description,
+  icon: Icon,
+  variant,
+  palette,
   total,
   solved,
-  dark,
+  index = 0,
+  unitLabel = "solved",
+  exploreLabel = "Explore Topic",
+  continueLabel = "Continue Path",
+  completedLabel = "Completed",
   onClick,
-}: TopicCardProps) {
-  const config = getTopicConfig(categoryKey, index);
-  const palette = dark ? config.dark : config.light;
-  const Icon = config.icon;
-  const title = getTopicDisplayTitle(categoryKey);
+}: EditorialCardProps) {
   const pct = total > 0 ? Math.round((solved / total) * 100) : 0;
   const isComplete = total > 0 && solved === total;
 
   const ctaLabel = isComplete
-    ? "Completed"
+    ? completedLabel
     : solved > 0
-      ? "Continue Path"
-      : "Explore Topic";
+      ? continueLabel
+      : exploreLabel;
 
   const cardStyle = {
     "--tc-bg": palette.bg,
@@ -50,7 +69,7 @@ export function TopicCard({
   return (
     <motion.button
       type="button"
-      className={`editorial-topic-card variant-${config.variant}${isComplete ? " is-complete" : ""}`}
+      className={`editorial-topic-card variant-${variant}${isComplete ? " is-complete" : ""}`}
       style={cardStyle}
       onClick={onClick}
       initial={{ opacity: 0, y: 12 }}
@@ -66,8 +85,8 @@ export function TopicCard({
       {/* Top row: subtle label + number & minimal circular icon */}
       <div className="etc-top">
         <span className="etc-eyebrow">
-          {config.eyebrow}
-          <span className="etc-num"> · {config.number}</span>
+          {eyebrow}
+          <span className="etc-num"> · {number}</span>
         </span>
         <span className="etc-icon" aria-hidden="true">
           <Icon size={17} strokeWidth={1.9} />
@@ -77,14 +96,14 @@ export function TopicCard({
       {/* Main focal section: large serif title + concise description */}
       <div className="etc-body">
         <h3 className="etc-title">{title}</h3>
-        <p className="etc-desc">{config.description}</p>
+        <p className="etc-desc">{description}</p>
       </div>
 
       {/* Bottom section: live progress + percentage + tactile editorial pill */}
       <div className="etc-footer">
         <div className="etc-progress-meta">
           <span className="tabular">
-            {solved} of {total} solved
+            {solved} of {total} {unitLabel}
           </span>
           <strong className="tabular">{pct}%</strong>
         </div>
@@ -110,5 +129,43 @@ export function TopicCard({
         </div>
       </div>
     </motion.button>
+  );
+}
+
+export type TopicCardProps = {
+  categoryKey: string;
+  index: number;
+  total: number;
+  solved: number;
+  dark: boolean;
+  onClick: () => void;
+};
+
+export function TopicCard({
+  categoryKey,
+  index,
+  total,
+  solved,
+  dark,
+  onClick,
+}: TopicCardProps) {
+  const config = getTopicConfig(categoryKey, index);
+  const palette = dark ? config.dark : config.light;
+  const title = getTopicDisplayTitle(categoryKey);
+
+  return (
+    <EditorialCard
+      number={config.number}
+      eyebrow={config.eyebrow}
+      title={title}
+      description={config.description}
+      icon={config.icon}
+      variant={config.variant}
+      palette={palette}
+      total={total}
+      solved={solved}
+      index={index}
+      onClick={onClick}
+    />
   );
 }
