@@ -3,6 +3,74 @@ import type { FormulaSheet } from "./types";
 export const ratioProportionFormulas: FormulaSheet = {
   topic: "Ratio & Proportion",
   subtitle: "Unitary Rules, Combined Ratios, Shortcuts & Worked Examples",
+  phases: [
+    {
+      id: "phase-1",
+      title: "Phase 1: Ratio Fundamentals",
+      badge: "Start here",
+      items: [
+        "Meaning and notation of ratio",
+        "Simplification of ratios",
+        "Equivalent ratios",
+        "Ratio with different units",
+        "Ratios involving fractions and decimals",
+      ],
+    },
+    {
+      id: "phase-2",
+      title: "Phase 2: Finding Quantities",
+      items: [
+        "Ratio with total",
+        "Ratio with difference",
+        "Finding unknown quantities",
+        "Division in a given ratio",
+        "Three-part ratios",
+      ],
+    },
+    {
+      id: "phase-3",
+      title: "Phase 3: Proportion",
+      items: [
+        "Basic proportion",
+        "Cross multiplication",
+        "Fourth proportional",
+        "Third proportional",
+        "Mean proportional",
+      ],
+    },
+    {
+      id: "phase-4",
+      title: "Phase 4: Advanced Ratio Problems",
+      items: [
+        "Combining ratios",
+        "Ratio and percentage",
+        "Ratio after percentage change",
+        "Direct proportion",
+        "Inverse proportion",
+      ],
+    },
+    {
+      id: "phase-5",
+      title: "Phase 5: Applications",
+      items: [
+        "Age problems",
+        "Mixture ratios",
+        "Partnership",
+        "Ratio-based word problems",
+      ],
+    },
+    {
+      id: "phase-6",
+      title: "Phase 6: TCS NQT Practice",
+      items: [
+        "Formula revision",
+        "Common-trap questions",
+        "Mixed MCQs",
+        "Timed practice",
+        "Mock test",
+      ],
+    },
+  ],
   sections: [
     {
       title: "1. Core Ratio & Unitary Rules",

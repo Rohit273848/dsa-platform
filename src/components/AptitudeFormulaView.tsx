@@ -1,4 +1,6 @@
-import { ArrowLeft } from "lucide-react";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowLeft, Minus, Plus } from "lucide-react";
 import type { FormulaSheet } from "../data/aptitude";
 import { MathExpr } from "./MathExpr";
 
@@ -9,6 +11,12 @@ type Props = {
 };
 
 export function AptitudeFormulaView({ sheet, sectionLabel, onBack }: Props) {
+  const [closedPhases, setClosedPhases] = useState<Record<string, boolean>>({});
+
+  const togglePhase = (id: string) => {
+    setClosedPhases((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
   return (
     <div className="apt-formula-view">
       <button type="button" className="apt-formula-back" onClick={onBack}>
@@ -20,6 +28,77 @@ export function AptitudeFormulaView({ sheet, sectionLabel, onBack }: Props) {
         <h2>{sheet.topic}</h2>
         {sheet.subtitle && <p className="apt-formula-subtitle">{sheet.subtitle}</p>}
       </header>
+
+      {sheet.phases && sheet.phases.length > 0 && (
+        <section className="apt-roadmap" aria-label="Study roadmap">
+          <div className="apt-roadmap-head">
+            <h3 className="apt-roadmap-heading">Study Roadmap</h3>
+            <span className="apt-roadmap-meta tabular">
+              {sheet.phases.length} phases
+            </span>
+          </div>
+
+          <div className="apt-roadmap-list">
+            {sheet.phases.map((phase) => {
+              const isOpen = !closedPhases[phase.id];
+              const panelId = `apt-phase-panel-${phase.id}`;
+
+              return (
+                <div
+                  key={phase.id}
+                  className={`apt-roadmap-phase${isOpen ? " is-open" : ""}`}
+                >
+                  <button
+                    type="button"
+                    className="apt-roadmap-trigger"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => togglePhase(phase.id)}
+                  >
+                    <span className="apt-roadmap-title-row">
+                      <span className="apt-roadmap-title">{phase.title}</span>
+                      {phase.badge && (
+                        <span className="apt-roadmap-badge">{phase.badge}</span>
+                      )}
+                    </span>
+
+                    <span
+                      className="apt-roadmap-toggle"
+                      aria-hidden="true"
+                      title={isOpen ? "Close phase" : "Open phase"}
+                    >
+                      {isOpen ? (
+                        <Minus size={14} strokeWidth={2} />
+                      ) : (
+                        <Plus size={14} strokeWidth={2} />
+                      )}
+                    </span>
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        id={panelId}
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                        style={{ overflow: "hidden" }}
+                      >
+                        <ul className="apt-roadmap-items">
+                          {phase.items.map((item) => (
+                            <li key={item}>{item}</li>
+                          ))}
+                        </ul>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       <div className="apt-formula-sections">
         {sheet.sections.map((section) => (

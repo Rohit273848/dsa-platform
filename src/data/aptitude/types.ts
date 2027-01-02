@@ -18,9 +18,17 @@ export type FormulaSection = {
   note?: string;
 };
 
+export type FormulaPhase = {
+  id: string;
+  title: string;
+  badge?: string;
+  items: string[];
+};
+
 export type FormulaSheet = {
   topic: string;
   subtitle?: string;
+  phases?: FormulaPhase[];
   sections: FormulaSection[];
   tip?: string;
 };

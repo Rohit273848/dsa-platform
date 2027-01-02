@@ -2265,6 +2265,136 @@ select:focus-visible {
   color: var(--text-tertiary);
 }
 
+.apt-roadmap {
+  margin-bottom: 10px;
+}
+
+.apt-roadmap-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0 10px;
+  border-top: 1px solid var(--separator);
+}
+
+.apt-roadmap-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.apt-roadmap-meta {
+  font-size: 12.5px;
+  color: var(--text-tertiary);
+}
+
+.apt-roadmap-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.apt-roadmap-phase {
+  border-top: 1px solid var(--separator);
+}
+
+.apt-roadmap-trigger {
+  width: calc(100% + 16px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 8px;
+  margin: 0 -8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+
+.apt-roadmap-trigger:hover {
+  background: var(--surface-hover);
+}
+
+.apt-roadmap-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.apt-roadmap-title {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  color: var(--text);
+}
+
+.apt-roadmap-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.apt-roadmap-toggle {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  color: var(--text-tertiary);
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.apt-roadmap-trigger:hover .apt-roadmap-toggle {
+  background: var(--surface-active);
+  color: var(--text);
+}
+
+.apt-roadmap-items {
+  margin: 0;
+  padding: 0 8px 14px 20px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.apt-roadmap-items li {
+  position: relative;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  padding-left: 12px;
+}
+
+.apt-roadmap-items li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--text-tertiary);
+  opacity: 0.6;
+}
+
 .apt-formula-sections {
   display: flex;
   flex-direction: column;
